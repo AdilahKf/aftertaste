@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Media Diary</title>
+<title>Aftertaste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,560;0,9..144,650;1,9..144,450;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#FAFAFC;
+  --bg:#FAF8F2;
   --paper:#FFFFFF;
-  --primary:#B8A7FF;
-  --primary-deep:#9B85F5;
-  --secondary:#FFD9E8;
-  --accent:#CFE8FF;
-  --mint:#CDEFDD;
-  --ink:#2D2D2D;
-  --ink-soft:#6E6B78;
-  --ink-faint:#A6A2B3;
-  --hairline:#EFEDF6;
-  --shadow-sm: 0 2px 10px rgba(155,133,245,0.08);
-  --shadow-md: 0 8px 24px rgba(155,133,245,0.14);
-  --shadow-lg: 0 18px 40px rgba(155,133,245,0.20);
+  --primary:#8CA9D6;
+  --primary-deep:#4470A8;
+  --secondary:#EFEAE0;
+  --accent:#C9DAF0;
+  --mint:#D7E2F2;
+  --ink:#22262E;
+  --ink-soft:#6C7280;
+  --ink-faint:#A7ACB8;
+  --hairline:#EEEAE0;
+  --shadow-sm: 0 2px 10px rgba(68,112,168,0.08);
+  --shadow-md: 0 8px 24px rgba(68,112,168,0.14);
+  --shadow-lg: 0 18px 40px rgba(68,112,168,0.20);
   --r-lg:24px;
   --r-md:20px;
   --r-sm:14px;
@@ -34,7 +34,7 @@ html,body{margin:0;padding:0;}
 body{
   font-family:var(--sans);
   color:var(--ink);
-  background: linear-gradient(180deg,#EFEAFB 0%, #F4F1FB 40%, #FBF6FA 100%);
+  background: linear-gradient(180deg,#F2EDE0 0%, #F6F2E8 40%, #FBF9F3 100%);
   min-height:100vh;
   display:flex;
   align-items:center;
@@ -87,7 +87,7 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 /* ---------- splash ---------- */
 #screen-splash{
   align-items:center; justify-content:center;
-  background: radial-gradient(120% 90% at 30% 10%, #E3D9FF 0%, #F6D8EA 45%, #DCEEFF 100%);
+  background: radial-gradient(120% 90% at 30% 10%, #EAE2D2 0%, #EFE9DC 45%, #D6E5F5 100%);
 }
 .splash-mark{
   width:96px; height:96px; border-radius:28px; background:rgba(255,255,255,0.55);
@@ -109,13 +109,13 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 #screen-auth{background:var(--bg);}
 .auth-hero{
   padding:54px 28px 18px; text-align:center;
-  background: linear-gradient(180deg,#EDE4FF 0%, var(--bg) 100%);
+  background: linear-gradient(180deg,#E3ECF7 0%, var(--bg) 100%);
 }
 .auth-illustration{margin:0 auto 18px; width:104px; height:104px;}
 .auth-hero h1{font-size:23px;}
 .auth-hero p{margin:6px 0 0; color:var(--ink-soft); font-size:13px; line-height:1.5;}
 .auth-tabs{
-  display:flex; margin:22px 28px 0; background:#F1EEFB; border-radius:16px; padding:4px;
+  display:flex; margin:22px 28px 0; background:#E7EEF7; border-radius:16px; padding:4px;
 }
 .auth-tab{flex:1; text-align:center; padding:10px 0; font-size:13.5px; font-weight:700; color:var(--ink-soft); border:none; background:transparent; border-radius:12px; transition:.2s;}
 .auth-tab.active{background:#fff; color:var(--ink); box-shadow:var(--shadow-sm);}
@@ -146,7 +146,7 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 }
 .topbar h2{font-size:20px;}
 .icon-btn{
-  width:38px; height:38px; border-radius:13px; border:none; background:#F1EEFB;
+  width:38px; height:38px; border-radius:13px; border:none; background:#E7EEF7;
   display:flex; align-items:center; justify-content:center; color:var(--ink);
   transition:.15s;
 }
@@ -216,12 +216,12 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .pill-tabs::-webkit-scrollbar{display:none;}
 .pill{
   flex:0 0 auto; padding:9px 16px; border-radius:999px; border:none; font-size:12.5px; font-weight:700;
-  background:#F1EEFB; color:var(--ink-soft); transition:.2s;
+  background:#E7EEF7; color:var(--ink-soft); transition:.2s;
 }
 .pill.active{background:var(--ink); color:#fff;}
 .search-wrap{padding:0 22px 10px;}
 .search-bar{
-  display:flex; align-items:center; gap:10px; background:#F1EEFB; border-radius:16px; padding:12px 15px;
+  display:flex; align-items:center; gap:10px; background:#E7EEF7; border-radius:16px; padding:12px 15px;
 }
 .search-bar svg{color:var(--ink-faint); flex-shrink:0;}
 .search-bar input{border:none; background:transparent; outline:none; width:100%; font-size:13.5px; color:var(--ink);}
@@ -251,7 +251,7 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .fab:active{transform:scale(.92);}
 
 .empty-state{padding:60px 40px; text-align:center;}
-.empty-state .ei{width:64px; height:64px; margin:0 auto 16px; border-radius:20px; background:#F1EEFB; display:flex; align-items:center; justify-content:center; color:var(--primary-deep);}
+.empty-state .ei{width:64px; height:64px; margin:0 auto 16px; border-radius:20px; background:#E7EEF7; display:flex; align-items:center; justify-content:center; color:var(--primary-deep);}
 .empty-state h3{font-size:16px; margin-bottom:6px;}
 .empty-state p{font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin:0;}
 
@@ -285,12 +285,12 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .detail-sub .dt{font-size:12px; color:var(--ink-soft); font-weight:600;}
 .badge{
   display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:5px 11px;
-  border-radius:999px; background:var(--secondary); color:#9A4E6C;
+  border-radius:999px; background:var(--secondary); color:var(--primary-deep);
 }
 .divider{height:1px; background:var(--hairline); margin:22px 0;}
 .detail-block .eyebrow{margin-bottom:10px;}
 .thoughts-box{
-  background:linear-gradient(180deg,#FBFAFF 0%, #F6F3FE 100%); border-radius:20px; padding:20px;
+  background:linear-gradient(180deg,#FBFAF6 0%, #F1F5FB 100%); border-radius:20px; padding:20px;
   position:relative;
 }
 .thoughts-box .qmark{font-family:var(--serif); font-size:44px; color:var(--primary); opacity:.35; line-height:0; position:absolute; top:10px; left:14px;}
@@ -303,7 +303,7 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .form-scroll{flex:1; overflow-y:auto; padding:14px 22px 130px; -ms-overflow-style:none; scrollbar-width:none;}
 .form-scroll::-webkit-scrollbar{display:none;}
 .upload-box{
-  width:100%; aspect-ratio:16/10; border-radius:20px; border:1.6px dashed #D9D2F5; background:#F8F6FD;
+  width:100%; aspect-ratio:16/10; border-radius:20px; border:1.6px dashed #CBD9ED; background:#F5F8FC;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--ink-faint);
   margin-bottom:20px;
 }
@@ -313,13 +313,13 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .field-block{margin-bottom:20px;}
 .field-block label{display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); margin-bottom:8px; letter-spacing:.02em;}
 .text-input{
-  width:100%; border:1px solid var(--hairline); background:#FBFAFD; border-radius:16px; padding:13px 15px;
+  width:100%; border:1px solid var(--hairline); background:#FBFAF6; border-radius:16px; padding:13px 15px;
   font-size:14px; outline:none; color:var(--ink);
 }
 .text-input:focus{border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px rgba(184,167,255,0.14);}
 textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 .star-picker{display:flex; gap:8px;}
-.star-picker button{background:none; border:none; padding:0; color:#E7E3F6; transition:.15s;}
+.star-picker button{background:none; border:none; padding:0; color:#DEE3EA; transition:.15s;}
 .star-picker button.filled{color:#F4C868;}
 .star-picker svg{width:30px; height:30px;}
 .chip-row{display:flex; gap:8px; flex-wrap:wrap;}
@@ -342,10 +342,10 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 .shelf-info .sn{font-family:var(--serif); font-size:15.5px; font-weight:560;}
 .shelf-info .sc{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
 .add-shelf-row{
-  display:flex; align-items:center; gap:14px; border:1.6px dashed #D9D2F5; border-radius:20px; padding:16px;
+  display:flex; align-items:center; gap:14px; border:1.6px dashed #CBD9ED; border-radius:20px; padding:16px;
   background:transparent; width:100%; color:var(--primary-deep); font-weight:700; font-size:13.5px;
 }
-.add-shelf-row .plus-circ{width:46px; height:46px; border-radius:14px; background:#F1EEFB; display:flex; align-items:center; justify-content:center;}
+.add-shelf-row .plus-circ{width:46px; height:46px; border-radius:14px; background:#E7EEF7; display:flex; align-items:center; justify-content:center;}
 
 /* ---------- profile ---------- */
 .profile-hero{padding:60px 22px 8px; text-align:center;}
@@ -357,7 +357,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 .profile-hero h2{font-size:19px;}
 .profile-hero .bio{font-family:var(--serif); font-style:italic; font-size:13px; color:var(--ink-soft); margin-top:5px;}
 .profile-stat{
-  margin:20px 22px 4px; background:linear-gradient(135deg,#EFE7FE,#FCE9F2); border-radius:22px; padding:20px; text-align:center;
+  margin:20px 22px 4px; background:linear-gradient(135deg,#F3EEE0,#DCE6F4); border-radius:22px; padding:20px; text-align:center;
 }
 .profile-stat .num{font-family:var(--serif); font-size:32px; font-weight:650;}
 .profile-stat .lab{font-size:12px; color:var(--ink-soft); font-family:var(--serif); font-style:italic; margin-top:2px;}
@@ -366,7 +366,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
   display:flex; align-items:center; gap:14px; padding:14px 6px; background:none; border:none; width:100%; text-align:left;
   border-bottom:1px solid var(--hairline);
 }
-.menu-row .mi{width:36px; height:36px; border-radius:11px; background:#F1EEFB; display:flex; align-items:center; justify-content:center; color:var(--ink);}
+.menu-row .mi{width:36px; height:36px; border-radius:11px; background:#E7EEF7; display:flex; align-items:center; justify-content:center; color:var(--ink);}
 .menu-row .mt{flex:1; font-size:14px; font-weight:600;}
 .logout-btn{
   margin:22px 22px 0; padding:14px 0; border-radius:18px; border:1.6px solid var(--secondary); background:#fff;
@@ -430,7 +430,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
   <!-- SPLASH -->
   <section class="screen active top" id="screen-splash">
     <div class="splash-mark" id="ico-splash"></div>
-    <div class="splash-title">media <em>diary</em></div>
+    <div class="splash-title">after<em>taste</em></div>
     <div class="splash-tag">a quiet place for your stories</div>
     <div class="splash-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     <div class="splash-skip" onclick="goto('auth')">tap to continue</div>
@@ -575,6 +575,10 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         <span id="ic-camera-static"></span>
         <span>Add a cover</span>
       </div>
+      <input type="file" id="cover-file-input" accept="image/*" style="display:none;">
+      <div style="text-align:center; margin:8px 0 4px;">
+        <span id="cover-gradient-link" style="font-size:11.5px; font-weight:700; color:var(--primary-deep); cursor:pointer;" onclick="useGradientCover()">or use a gradient color</span>
+      </div>
       <div class="field-block">
         <label>Title</label>
         <input class="text-input" id="input-title" placeholder="What did you experience?">
@@ -669,8 +673,10 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
     </div>
     <div class="form-scroll">
       <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:24px;">
-        <div class="profile-avatar" id="ep-avatar" onclick="cycleAvatarColor()" style="cursor:pointer; margin-bottom:10px;">A</div>
-        <span style="font-size:12px; font-weight:700; color:var(--primary-deep); cursor:pointer;" id="ep-photo-btn" onclick="cycleAvatarColor()">Change Photo</span>
+        <div class="profile-avatar" id="ep-avatar" onclick="triggerAvatarUpload()" style="cursor:pointer; margin-bottom:10px;">A</div>
+        <span style="font-size:12px; font-weight:700; color:var(--primary-deep); cursor:pointer;" id="ep-photo-btn" onclick="triggerAvatarUpload()">Change Photo</span>
+        <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
+        <span style="font-size:11px; font-weight:600; color:var(--ink-soft); cursor:pointer; margin-top:4px;" onclick="cycleAvatarColor()">or use a gradient color</span>
       </div>
       <div class="field-block">
         <label>Username</label>
@@ -705,14 +711,14 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="section" style="padding-top:4px;">
         <div class="thoughts-box" style="margin-bottom:18px;">
           <div class="qmark">“</div>
-          <p class="quote" style="font-size:14px;">Media Diary is a quiet place to keep what a book, film, or story left you feeling — nothing more.</p>
+          <p class="quote" style="font-size:14px;">Aftertaste is a quiet place to keep what a book, film, or story left you feeling — nothing more.</p>
         </div>
         <div class="eyebrow" style="margin-bottom:8px;">HOW IT WORKS</div>
         <p class="notes-text" style="margin-bottom:16px;">Open a category, tap the + button, and write down what you just finished. Add a rating, your thoughts, and optionally a note or a shelf to keep it organized.</p>
         <div class="eyebrow" style="margin-bottom:8px;">YOUR PRIVACY</div>
         <p class="notes-text" style="margin-bottom:16px;">Everything you write here is personal. This diary isn't shared, isn't public, and was never meant to be — it's just for you.</p>
         <div class="eyebrow" style="margin-bottom:8px;">VERSION</div>
-        <p class="notes-text">Media Diary 1.0</p>
+        <p class="notes-text">Aftertaste 1.0</p>
       </div>
       <div style="height:30px;"></div>
     </div>
@@ -734,8 +740,8 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
   <!-- LOGOUT CONFIRM MODAL -->
   <div class="modal-overlay center" id="modal-logout">
     <div class="dialog-card">
-      <div class="dialog-icon" style="background:var(--accent); color:#3E7BB0;"><span id="ic-logoutmodal"></span></div>
-      <h3>Log out of Media Diary?</h3>
+      <div class="dialog-icon" style="background:var(--accent); color:var(--primary-deep);"><span id="ic-logoutmodal"></span></div>
+      <h3>Log out of Aftertaste?</h3>
       <p>Your entries stay safely saved for next time.</p>
       <div class="dialog-actions">
         <button class="btn-ghost" onclick="closeModal('modal-logout')">Cancel</button>
@@ -796,8 +802,8 @@ const ICON = {
   heart: svg('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'),
 };
 document.getElementById('ico-splash').innerHTML = svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', 42).replace('currentColor','var(--primary-deep)');
-document.getElementById('ico-splash').querySelector('svg').style.color = '#9B85F5';
-document.getElementById('ico-auth').innerHTML = `<svg width="104" height="104" viewBox="0 0 104 104" fill="none"><circle cx="52" cy="52" r="50" fill="#F1EEFB"/><rect x="30" y="34" width="44" height="38" rx="8" fill="#fff" stroke="#D9D2F5" stroke-width="2"/><path d="M52 40v26M52 40c-4-4-14-4-16 0v26c2-4 12-4 16 0M52 40c4-4 14-4 16 0v26c-2-4-12-4-16 0" stroke="#B8A7FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="26" r="4" fill="#FFD9E8"/><circle cx="24" cy="70" r="3" fill="#CFE8FF"/></svg>`;
+document.getElementById('ico-splash').querySelector('svg').style.color = '#4470A8';
+document.getElementById('ico-auth').innerHTML = `<svg width="104" height="104" viewBox="0 0 104 104" fill="none"><circle cx="52" cy="52" r="50" fill="#E7EEF7"/><rect x="30" y="34" width="44" height="38" rx="8" fill="#fff" stroke="#CBD9ED" stroke-width="2"/><path d="M52 40v26M52 40c-4-4-14-4-16 0v26c2-4 12-4 16 0M52 40c4-4 14-4 16 0v26c-2-4-12-4-16 0" stroke="#4470A8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="26" r="4" fill="#EFEAE0"/><circle cx="24" cy="70" r="3" fill="#8CA9D6"/></svg>`;
 
 /* ================= STATIC ICON SLOTS ================= */
 const STATIC_ICONS = {
@@ -814,7 +820,7 @@ Object.entries(STATIC_ICONS).forEach(([id,html])=>{ const el=document.getElement
 
 /* ================= DATA ================= */
 const CATS = [
-  {key:'books', label:'Books', icon:ICON.book, color:'#9B85F5', bg:'#EFEAFC'},
+  {key:'books', label:'Books', icon:ICON.book, color:'#4470A8', bg:'#E9F0F8'},
   {key:'films', label:'Films', icon:ICON.film, color:'#C97AA0', bg:'#FCEAF1'},
   {key:'manga', label:'Manga', icon:ICON.bookmark, color:'#5C9BD6', bg:'#E9F3FD'},
   {key:'manhwa', label:'Manhwa', icon:ICON.heart, color:'#D6799C', bg:'#FDEAF1'},
@@ -856,6 +862,7 @@ async function loadAllData(){
     profileData.bio = profileRes.data.bio;
     profileData.email = currentUser.email;
     profileData.avatarIdx = profileRes.data.avatar_idx;
+    profileData.avatarUrl = profileRes.data.avatar_url;
   }
 
   renderStats(); renderRecent(); renderHomeCats(); renderCategoryPills(); renderEntryList(); renderShelfList();
@@ -871,9 +878,22 @@ function applyProfileToUI(){
 
   document.getElementById('home-greeting-name').innerText = `${greeting}, ${profileData.username} 👋`;
   document.getElementById('home-date').innerText = dateStr;
-  document.getElementById('home-avatar-btn').innerText = initial;
 
-  document.querySelector('#screen-profile .profile-avatar').innerText = initial;
+  const homeAvatar = document.getElementById('home-avatar-btn');
+  const profileAvatar = document.querySelector('#screen-profile .profile-avatar');
+  [homeAvatar, profileAvatar].forEach(el=>{
+    if(profileData.avatarUrl){
+      el.style.backgroundImage = `url('${profileData.avatarUrl}')`;
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+      el.innerText = '';
+    } else {
+      el.style.backgroundImage = '';
+      el.style.background = AVATAR_GRADIENTS[profileData.avatarIdx || 0];
+      el.innerText = initial;
+    }
+  });
+
   document.querySelector('#screen-profile .profile-hero h2').innerText = profileData.username;
   document.querySelector('#screen-profile .bio').innerText = `"${profileData.bio}"`;
 }
@@ -931,7 +951,7 @@ function catMeta(key){ return CATS.find(c=>c.key===key) || CATS[0]; }
 function starsHTML(rating, size){
   let out='';
   for(let i=1;i<=5;i++){
-    out += `<span style="color:${i<=rating?'#F4C868':'#E7E3F6'}">${ICON.star.replace('width="20" height="20"', `width="${size}" height="${size}"`)}</span>`;
+    out += `<span style="color:${i<=rating?'#F4C868':'#DEE3EA'}">${ICON.star.replace('width="20" height="20"', `width="${size}" height="${size}"`)}</span>`;
   }
   return out;
 }
@@ -955,7 +975,7 @@ function renderRecent(){
   wrap.innerHTML = recent.map(e=>`
     <div class="polaroid" onclick="openDetail(${e.id})">
       <div class="tape"></div>
-      <div class="cover ${e.cover}">${coverIcon(e.cat)}</div>
+      ${coverBoxHTML(e)}
       <div class="p-title">${e.title}</div>
       <div class="p-meta">
         <div class="stars">${starsHTML(e.rating,9)}</div>
@@ -1001,7 +1021,7 @@ function renderEntryList(){
   }
   el.innerHTML = list.map(e=>`
     <button class="entry-row" onclick="openDetail(${e.id})">
-      <div class="cover ${e.cover}">${coverIcon(e.cat)}</div>
+      ${coverBoxHTML(e)}
       <div class="entry-info">
         <div class="ti">${e.title}</div>
         <div class="meta-row">
@@ -1019,8 +1039,18 @@ function openDetail(id){
   if(!e) return;
   currentEntryId = id;
   currentEntryCat = e.cat;
-  document.getElementById('detail-cover').className = `detail-hero-cover ${e.cover}`;
-  document.getElementById('detail-cover').innerHTML = `<div class="tape"></div>${coverIcon(e.cat).replace('width="20" height="20"','width="70" height="70"')}`;
+  const coverEl = document.getElementById('detail-cover');
+  if(isImgCover(e.cover)){
+    coverEl.className = 'detail-hero-cover';
+    coverEl.style.backgroundImage = `url('${e.cover}')`;
+    coverEl.style.backgroundSize = 'cover';
+    coverEl.style.backgroundPosition = 'center';
+    coverEl.innerHTML = `<div class="tape"></div>`;
+  } else {
+    coverEl.className = `detail-hero-cover ${e.cover}`;
+    coverEl.style.backgroundImage = '';
+    coverEl.innerHTML = `<div class="tape"></div>${coverIcon(e.cat).replace('width="20" height="20"','width="70" height="70"')}`;
+  }
   document.getElementById('detail-cat-label').innerText = catMeta(e.cat).label.toUpperCase();
   document.getElementById('detail-title').innerText = e.title;
   document.getElementById('detail-stars').innerHTML = starsHTML(e.rating,14);
@@ -1113,15 +1143,50 @@ function resetUploadBox(){
   const box = document.getElementById('upload-box');
   box.className = 'upload-box';
   box.innerHTML = `${ICON.camera}<span>Add a cover</span>`;
-  box.onclick = ()=>{ pendingCover = ['g1','g2','g3','g4','g5','g6'][Math.floor(Math.random()*6)]; setFilledUploadBox(pendingCover, currentCategoryForCover()); };
+  box.style.backgroundImage = '';
+  box.onclick = ()=> document.getElementById('cover-file-input').click();
 }
 function currentCategoryForCover(){ return editingId ? (entries.find(x=>x.id===editingId)?.cat || currentCategory) : currentCategory; }
 function setFilledUploadBox(cover, cat){
   const box = document.getElementById('upload-box');
-  box.className = `upload-box filled ${cover}`;
-  box.innerHTML = coverIcon(cat).replace('width="20" height="20"','width="46" height="46"');
-  box.onclick = ()=>{ pendingCover = ['g1','g2','g3','g4','g5','g6'][Math.floor(Math.random()*6)]; setFilledUploadBox(pendingCover, cat); };
+  if(isImgCover(cover)){
+    box.className = 'upload-box filled';
+    box.style.backgroundImage = `url('${cover}')`;
+    box.style.backgroundSize = 'cover';
+    box.style.backgroundPosition = 'center';
+    box.innerHTML = '';
+  } else {
+    box.className = `upload-box filled ${cover}`;
+    box.style.backgroundImage = '';
+    box.innerHTML = coverIcon(cat).replace('width="20" height="20"','width="46" height="46"');
+  }
+  box.onclick = ()=> document.getElementById('cover-file-input').click();
 }
+function useGradientCover(){
+  pendingCover = ['g1','g2','g3','g4','g5','g6'][Math.floor(Math.random()*6)];
+  setFilledUploadBox(pendingCover, currentCategoryForCover());
+}
+function isImgCover(cover){ return typeof cover === 'string' && /^https?:\/\//.test(cover); }
+function coverBoxHTML(e, extraClass=''){
+  if(isImgCover(e.cover)){
+    return `<div class="cover ${extraClass}" style="background-image:url('${e.cover}'); background-size:cover; background-position:center;"></div>`;
+  }
+  return `<div class="cover ${e.cover} ${extraClass}">${coverIcon(e.cat)}</div>`;
+}
+document.getElementById('cover-file-input').addEventListener('change', async (ev)=>{
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  if(file.size > 5*1024*1024){ showToast('Foto maksimal 5MB'); return; }
+  showToast('Uploading photo...');
+  const path = `${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`;
+  const { error } = await sb.storage.from('covers').upload(path, file);
+  if(error){ showToast('Gagal upload foto'); console.error(error); return; }
+  const { data } = sb.storage.from('covers').getPublicUrl(path);
+  pendingCover = data.publicUrl;
+  setFilledUploadBox(pendingCover, currentCategoryForCover());
+  showToast('Photo added');
+});
 function closeEditor(){ goto(editingId ? 'detail' : (entries.some(e=>e.cat===currentCategory) ? 'category' : 'home')); }
 
 async function saveEntry(){
@@ -1197,7 +1262,7 @@ function openShelfDetail(name){
   } else {
     el.innerHTML = list.map(e=>`
       <button class="entry-row" onclick="openDetail(${e.id})">
-        <div class="cover ${e.cover}">${coverIcon(e.cat)}</div>
+        ${coverBoxHTML(e)}
         <div class="entry-info">
           <div class="ti">${e.title}</div>
           <div class="meta-row"><div class="stars">${starsHTML(e.rating,11)}</div><div class="dt">${e.date}</div></div>
@@ -1244,7 +1309,8 @@ async function doLogout(){
 }
 
 /* ================= PROFILE ================= */
-let profileData = { username:'', email:'', password:'', bio:'', avatarIdx:0 };
+let profileData = { username:'', email:'', password:'', bio:'', avatarIdx:0, avatarUrl:null };
+let pendingAvatarUrl = null;
 const AVATAR_GRADIENTS = [
   'linear-gradient(135deg,var(--secondary),var(--primary))',
   'linear-gradient(135deg,var(--accent),var(--primary))',
@@ -1252,17 +1318,51 @@ const AVATAR_GRADIENTS = [
   'linear-gradient(135deg,#FFD9B8,var(--secondary))',
 ];
 function cycleAvatarColor(){
+  pendingAvatarUrl = null;
   const el = document.getElementById('ep-avatar');
   const idx = (Number(el.dataset.gi || 0) + 1) % AVATAR_GRADIENTS.length;
   el.dataset.gi = idx;
   el.style.background = AVATAR_GRADIENTS[idx];
+  el.style.backgroundImage = '';
+  el.innerText = profileData.username.charAt(0).toUpperCase();
 }
+function triggerAvatarUpload(){ document.getElementById('avatar-file-input').click(); }
+document.getElementById('avatar-file-input').addEventListener('change', async (ev)=>{
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  if(file.size > 5*1024*1024){ showToast('Foto maksimal 5MB'); return; }
+  showToast('Uploading photo...');
+  const path = `${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`;
+  const { error } = await sb.storage.from('avatars').upload(path, file);
+  if(error){ showToast('Gagal upload foto'); console.error(error); return; }
+  const { data } = sb.storage.from('avatars').getPublicUrl(path);
+  pendingAvatarUrl = data.publicUrl;
+  const el = document.getElementById('ep-avatar');
+  el.style.backgroundImage = `url('${pendingAvatarUrl}')`;
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = 'center';
+  el.innerText = '';
+  showToast('Photo added');
+});
 function openEditProfile(){
   document.getElementById('ep-username').value = profileData.username;
   document.getElementById('ep-email').value = profileData.email;
   document.getElementById('ep-password').value = profileData.password;
   document.getElementById('ep-bio').value = profileData.bio;
-  document.getElementById('ep-avatar').innerText = profileData.username.charAt(0).toUpperCase();
+  pendingAvatarUrl = profileData.avatarUrl;
+  const el = document.getElementById('ep-avatar');
+  el.dataset.gi = profileData.avatarIdx || 0;
+  if(profileData.avatarUrl){
+    el.style.backgroundImage = `url('${profileData.avatarUrl}')`;
+    el.style.backgroundSize = 'cover';
+    el.style.backgroundPosition = 'center';
+    el.innerText = '';
+  } else {
+    el.style.backgroundImage = '';
+    el.style.background = AVATAR_GRADIENTS[profileData.avatarIdx || 0];
+    el.innerText = profileData.username.charAt(0).toUpperCase();
+  }
   goto('edit-profile');
 }
 async function saveProfile(){
@@ -1273,7 +1373,7 @@ async function saveProfile(){
   const newAvatarIdx = Number(document.getElementById('ep-avatar').dataset.gi || 0);
 
   const { error: profileErr } = await sb.from('profiles').update({
-    username: newUsername, bio: newBio, avatar_idx: newAvatarIdx
+    username: newUsername, bio: newBio, avatar_idx: newAvatarIdx, avatar_url: pendingAvatarUrl
   }).eq('id', currentUser.id);
   if(profileErr){ showToast('Gagal menyimpan profil'); console.error(profileErr); return; }
 
@@ -1289,6 +1389,7 @@ async function saveProfile(){
   profileData.email = newEmail || profileData.email;
   profileData.bio = newBio;
   profileData.avatarIdx = newAvatarIdx;
+  profileData.avatarUrl = pendingAvatarUrl;
   applyProfileToUI();
   showToast('Profile updated');
   goto('profile');
