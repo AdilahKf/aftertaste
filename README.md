@@ -1,8 +1,8 @@
-# Media Diary
+# Aftertaste
 
-Media Diary is a minimalist digital journal that helps users capture their thoughts after finishing books, films, anime, manga, or manhwa.
+Aftertaste is a minimalist digital journal that helps users capture their thoughts after finishing books, films, anime, manga, or manhwa.
 
-Instead of simply tracking what you've consumed, Media Diary focuses on preserving memories, reflections, and personal experiences in a calm, journal-inspired interface.
+Instead of simply tracking what you've consumed, Aftertaste focuses on preserving memories, reflections, and personal experiences in a calm, journal-inspired interface.
 
 ---
 
