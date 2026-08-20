@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aftertaste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,560;0,9..144,650;1,9..144,450;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -26,8 +26,8 @@
   --r-lg:24px;
   --r-md:20px;
   --r-sm:14px;
-  --serif:'Fraunces', serif;
-  --sans:'Plus Jakarta Sans', sans-serif;
+  --serif:'Poppins', sans-serif;
+  --sans:'Inter', sans-serif;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
@@ -130,6 +130,8 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .field-input svg{color:var(--ink-faint); flex-shrink:0;}
 .field-input input{border:none; outline:none; background:transparent; font-size:14px; color:var(--ink); width:100%;}
 .field-input input::placeholder{color:var(--ink-faint);}
+.pw-toggle{background:none; border:none; padding:2px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);}
+.pw-toggle:active{color:var(--primary-deep);}
 .btn-primary{
   width:100%; border:none; padding:15px 0; border-radius:18px; font-size:14.5px; font-weight:700;
   color:#fff; background:linear-gradient(135deg,var(--primary) 0%, #C9A9F0 100%);
@@ -339,8 +341,11 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
   box-shadow:var(--shadow-sm); border:none; text-align:left; width:100%;
 }
 .shelf-swatch{width:46px; height:46px; border-radius:14px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff;}
+.shelf-info{flex:1; min-width:0;}
 .shelf-info .sn{font-family:var(--serif); font-size:15.5px; font-weight:560;}
 .shelf-info .sc{font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+.shelf-card-actions{display:flex; gap:6px; flex-shrink:0;}
+.shelf-card-actions .icon-btn{width:32px; height:32px; border-radius:10px;}
 .add-shelf-row{
   display:flex; align-items:center; gap:14px; border:1.6px dashed #CBD9ED; border-radius:20px; padding:16px;
   background:transparent; width:100%; color:var(--primary-deep); font-weight:700; font-size:13.5px;
@@ -451,7 +456,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="auth-form">
         <div class="field" id="field-name" style="display:none;">
           <label>Username</label>
-          <div class="field-input"><span id="ic-name"></span><input id="auth-username" placeholder="adilah"></div>
+          <div class="field-input"><span id="ic-name"></span><input id="auth-username" placeholder="username"></div>
         </div>
         <div class="field">
           <label>Email</label>
@@ -459,7 +464,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         </div>
         <div class="field">
           <label>Password</label>
-          <div class="field-input"><span id="ic-lock"></span><input id="auth-password" type="password" placeholder="••••••••"></div>
+          <div class="field-input"><span id="ic-lock"></span><input id="auth-password" type="password" placeholder="••••••••"><button type="button" class="pw-toggle" onclick="togglePw('auth-password', this)"><span id="ic-pw-auth"></span></button></div>
         </div>
         <div id="auth-error" style="display:none; color:#C9506E; font-size:12px; font-weight:600; margin:-8px 0 14px;"></div>
         <div style="text-align:right; margin-bottom:22px;">
@@ -508,7 +513,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 
   <!-- CATEGORY -->
   <section class="screen" id="screen-category">
-    <div class="topbar" style="padding-top:56px;">
+    <div class="topbar" style="padding-top:36px;">
       <button class="icon-btn" onclick="goto('home')"><span id="ic-catback"></span></button>
       <h2 id="cat-title">Books</h2>
       <button class="icon-btn ghost"></button>
@@ -611,13 +616,13 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 
   <!-- SHELF -->
   <section class="screen" id="screen-shelf">
-    <div class="topbar" style="padding-top:56px;">
-      <div></div>
+    <div class="topbar" style="padding-top:36px;">
+      <button class="icon-btn" onclick="goto('home')"><span id="ic-shelfback"></span></button>
       <h2>Shelf</h2>
-      <div style="width:38px;"></div>
+      <button class="icon-btn ghost"></button>
     </div>
     <div class="scroll">
-      <div class="section" style="padding-top:0;">
+      <div class="section" style="padding-top:0; text-align:center;">
         <p style="font-family:var(--serif); font-style:italic; color:var(--ink-soft); font-size:13px; margin:0 0 4px;">Little collections of stories that stayed with you.</p>
       </div>
       <div class="shelf-list" id="shelf-list"></div>
@@ -628,10 +633,13 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 
   <!-- SHELF DETAIL (reuses entry list style) -->
   <section class="screen" id="screen-shelf-detail">
-    <div class="topbar" style="padding-top:56px;">
+    <div class="topbar" style="padding-top:36px;">
       <button class="icon-btn" onclick="goto('shelf')"><span id="ic-shelfdetailback"></span></button>
-      <h2 id="shelf-detail-title">Favorites</h2>
-      <button class="icon-btn ghost"></button>
+      <h2 id="shelf-detail-title" style="text-align:center; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 8px;">Favorites</h2>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" onclick="openEditShelfFromDetail()"><span id="ic-shelfdetailedit"></span></button>
+        <button class="icon-btn" onclick="openDeleteShelfFromDetail()"><span id="ic-shelfdetailtrash"></span></button>
+      </div>
     </div>
     <div class="scroll">
       <div class="entry-list" id="shelf-entry-list" style="padding-top:6px;"></div>
@@ -688,7 +696,10 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       </div>
       <div class="field-block">
         <label>Password</label>
-        <input class="text-input" id="ep-password" placeholder="••••••••" type="password">
+        <div class="field-input" style="background:#FBFAF6; border:1px solid var(--hairline); border-radius:16px; padding:2px 6px 2px 15px;">
+          <input class="text-input" id="ep-password" placeholder="••••••••" type="password" style="border:none; background:transparent; padding:11px 0;">
+          <button type="button" class="pw-toggle" onclick="togglePw('ep-password', this)"><span id="ic-pw-ep"></span></button>
+        </div>
       </div>
       <div class="field-block">
         <label>Bio</label>
@@ -702,7 +713,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 
   <!-- ABOUT -->
   <section class="screen" id="screen-about">
-    <div class="topbar" style="padding-top:56px;">
+    <div class="topbar" style="padding-top:36px;">
       <button class="icon-btn" onclick="goto('profile')"><span id="ic-aboutback"></span></button>
       <h2>About</h2>
       <div style="width:38px;"></div>
@@ -750,12 +761,25 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
     </div>
   </div>
 
-  <!-- CREATE SHELF MODAL -->
+  <!-- DELETE SHELF CONFIRM MODAL -->
+  <div class="modal-overlay center" id="modal-delete-shelf">
+    <div class="dialog-card">
+      <div class="dialog-icon"><span id="ic-alert-shelf"></span></div>
+      <h3>Delete this shelf?</h3>
+      <p>Entries on this shelf won't be deleted, they'll just be unassigned.</p>
+      <div class="dialog-actions">
+        <button class="btn-ghost" onclick="closeModal('modal-delete-shelf')">Cancel</button>
+        <button class="btn-danger" onclick="confirmDeleteShelf()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE / EDIT SHELF MODAL -->
   <div class="modal-overlay sheet-modal" id="modal-shelf">
     <div class="dialog-card">
       <div style="width:40px;height:4px;background:var(--hairline);border-radius:2px;margin:0 auto 18px;"></div>
-      <h3>Create a Shelf</h3>
-      <p>Give this little collection a name.</p>
+      <h3 id="shelf-modal-title">Create a Shelf</h3>
+      <p id="shelf-modal-sub">Give this little collection a name.</p>
       <div class="field-block">
         <input class="text-input" id="new-shelf-name" placeholder="e.g. Rainy Day Reads">
       </div>
@@ -763,7 +787,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         <label>Color</label>
         <div class="chip-row" id="shelf-color-picker"></div>
       </div>
-      <button class="btn-primary" onclick="createShelf()">Create Shelf</button>
+      <button class="btn-primary" id="shelf-modal-btn" onclick="saveShelf()">Create Shelf</button>
     </div>
   </div>
 
@@ -773,6 +797,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
 <script>
 /* ================= ICONS ================= */
 function svg(inner, size=20){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;}
+function svgFilled(inner, size=20){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;}
 const ICON = {
   home: svg('<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'),
   book: svg('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
@@ -781,6 +806,7 @@ const ICON = {
   search: svg('<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', 18),
   plus: svg('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>', 24),
   star: svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/>'),
+  starFilled: svgFilled('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/>'),
   chevLeft: svg('<polyline points="15 18 9 12 15 6"/>', 20),
   chevRight: svg('<polyline points="9 18 15 12 9 6"/>', 18),
   edit: svg('<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>', 18),
@@ -791,6 +817,8 @@ const ICON = {
   arrowRightSm: svg('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 13),
   mail: svg('<path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/>', 17),
   lock: svg('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 17),
+  eye: svg('<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>', 17),
+  eyeOff: svg('<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a19.5 19.5 0 0 1 5.06-5.94M9.9 4.24A10.6 10.6 0 0 1 12 4c7 0 11 8 11 8a19.5 19.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>', 17),
   bell: svg('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>', 17),
   sliders: svg('<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>', 17),
   download: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 17),
@@ -810,20 +838,29 @@ const STATIC_ICONS = {
   'ic-name':ICON.user, 'ic-mail':ICON.mail, 'ic-lock':ICON.lock, 'ic-seeall':ICON.arrowRightSm,
   'ic-catback':ICON.chevLeft, 'ic-search':ICON.search, 'ic-fab':ICON.plus,
   'ic-detailback':ICON.chevLeft, 'ic-detailedit':ICON.edit, 'ic-detailtrash':ICON.trash,
-  'ic-editorclose':ICON.x, 'ic-camera-static':ICON.camera, 'ic-shelfdetailback':ICON.chevLeft,
+  'ic-editorclose':ICON.x, 'ic-camera-static':ICON.camera, 'ic-shelfback':ICON.chevLeft,
+  'ic-shelfdetailback':ICON.chevLeft, 'ic-shelfdetailedit':ICON.edit, 'ic-shelfdetailtrash':ICON.trash,
   'ic-m-user':ICON.user, 'ic-m-info':ICON.info,
   'ic-m-chev1':ICON.chevRight, 'ic-m-chev5':ICON.chevRight,
-  'ic-logoutbtn':ICON.logout, 'ic-alert':ICON.alert, 'ic-logoutmodal':ICON.logout,
+  'ic-logoutbtn':ICON.logout, 'ic-alert':ICON.alert, 'ic-alert-shelf':ICON.alert, 'ic-logoutmodal':ICON.logout,
   'ic-editprofileclose':ICON.x, 'ic-aboutback':ICON.chevLeft,
+  'ic-pw-auth':ICON.eyeOff, 'ic-pw-ep':ICON.eyeOff,
 };
 Object.entries(STATIC_ICONS).forEach(([id,html])=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; });
+
+function togglePw(inputId, btn){
+  const input = document.getElementById(inputId);
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.querySelector('span').innerHTML = showing ? ICON.eyeOff : ICON.eye;
+}
 
 /* ================= DATA ================= */
 const CATS = [
   {key:'books', label:'Books', icon:ICON.book, color:'#4470A8', bg:'#E9F0F8'},
-  {key:'films', label:'Films', icon:ICON.film, color:'#C97AA0', bg:'#FCEAF1'},
-  {key:'manga', label:'Manga', icon:ICON.bookmark, color:'#5C9BD6', bg:'#E9F3FD'},
-  {key:'manhwa', label:'Manhwa', icon:ICON.heart, color:'#D6799C', bg:'#FDEAF1'},
+  {key:'films', label:'Films', icon:ICON.film, color:'#C9506E', bg:'#FBE9EE'},
+  {key:'manga', label:'Manga', icon:ICON.bookmark, color:'#C98A3D', bg:'#FBF1E3'},
+  {key:'manhwa', label:'Manhwa', icon:ICON.heart, color:'#8B5FBF', bg:'#F1EAFA'},
   {key:'anime', label:'Anime', icon:ICON.tv, color:'#4EA982', bg:'#E7F6EE'},
 ];
 let SHELVES = []; // loaded from Supabase per user
@@ -951,7 +988,9 @@ function catMeta(key){ return CATS.find(c=>c.key===key) || CATS[0]; }
 function starsHTML(rating, size){
   let out='';
   for(let i=1;i<=5;i++){
-    out += `<span style="color:${i<=rating?'#F4C868':'#DEE3EA'}">${ICON.star.replace('width="20" height="20"', `width="${size}" height="${size}"`)}</span>`;
+    const filled = i<=rating;
+    const icon = filled ? ICON.starFilled : ICON.star;
+    out += `<span style="color:${filled?'#F4C868':'#DEE3EA'}">${icon.replace('width="20" height="20"', `width="${size}" height="${size}"`)}</span>`;
   }
   return out;
 }
@@ -1072,8 +1111,9 @@ function renderStarPicker(){
   wrap.innerHTML = '';
   for(let i=1;i<=5;i++){
     const b = document.createElement('button');
-    b.innerHTML = ICON.star.replace('width="20" height="20"','width="30" height="30"');
-    b.className = i<=pendingRating ? 'filled':'';
+    const filled = i<=pendingRating;
+    b.innerHTML = (filled ? ICON.starFilled : ICON.star).replace('width="20" height="20"','width="30" height="30"');
+    b.className = filled ? 'filled':'';
     b.onclick = ()=>{ pendingRating = i; renderStarPicker(); };
     wrap.appendChild(b);
   }
@@ -1232,24 +1272,33 @@ async function confirmDelete(){
 }
 
 /* ================= SHELF ================= */
+let editingShelfId = null;
+let currentShelfDetailName = null;
+
 function renderShelfList(){
   const el = document.getElementById('shelf-list');
   el.innerHTML = SHELVES.map(s=>{
     const count = entries.filter(e=>e.shelf===s.name).length;
-    return `<button class="shelf-card" onclick="openShelfDetail('${s.name}')">
-      <div class="shelf-swatch ${s.color}">${ICON.bookmark}</div>
-      <div class="shelf-info">
-        <div class="sn">${s.name}</div>
-        <div class="sc">${count} ${count===1?'entry':'entries'}</div>
+    return `<div class="shelf-card">
+      <button style="all:unset; display:flex; align-items:center; gap:14px; flex:1; min-width:0; cursor:pointer;" onclick="openShelfDetail('${s.name.replace(/'/g,"\\'")}')">
+        <div class="shelf-swatch ${s.color}">${ICON.bookmark}</div>
+        <div class="shelf-info">
+          <div class="sn">${s.name}</div>
+          <div class="sc">${count} ${count===1?'entry':'entries'}</div>
+        </div>
+      </button>
+      <div class="shelf-card-actions">
+        <button class="icon-btn" onclick="event.stopPropagation(); openEditShelf(${s.id})">${ICON.edit}</button>
+        <button class="icon-btn" onclick="event.stopPropagation(); openDeleteShelf(${s.id})">${ICON.trash}</button>
       </div>
-      <div class="chev">${ICON.chevRight}</div>
-    </button>`;
+    </div>`;
   }).join('') + `
     <button class="add-shelf-row" onclick="openCreateShelf()">
       <div class="plus-circ">${ICON.plus}</div> Create New Shelf
     </button>`;
 }
 function openShelfDetail(name){
+  currentShelfDetailName = name;
   document.getElementById('shelf-detail-title').innerText = name;
   const list = entries.filter(e=>e.shelf===name).sort((a,b)=>b.id-a.id);
   const el = document.getElementById('shelf-entry-list');
@@ -1272,10 +1321,34 @@ function openShelfDetail(name){
   }
   goto('shelf-detail');
 }
+function openEditShelfFromDetail(){
+  const s = SHELVES.find(x=>x.name===currentShelfDetailName);
+  if(s) openEditShelf(s.id);
+}
+function openDeleteShelfFromDetail(){
+  const s = SHELVES.find(x=>x.name===currentShelfDetailName);
+  if(s) openDeleteShelf(s.id);
+}
 let pendingShelfColor = 'g1';
 function openCreateShelf(){
+  editingShelfId = null;
+  document.getElementById('shelf-modal-title').innerText = 'Create a Shelf';
+  document.getElementById('shelf-modal-sub').innerText = 'Give this little collection a name.';
+  document.getElementById('shelf-modal-btn').innerText = 'Create Shelf';
   document.getElementById('new-shelf-name').value='';
   pendingShelfColor='g1';
+  renderShelfColorPicker();
+  openModal('modal-shelf');
+}
+function openEditShelf(id){
+  const s = SHELVES.find(x=>x.id===id);
+  if(!s) return;
+  editingShelfId = id;
+  document.getElementById('shelf-modal-title').innerText = 'Edit Shelf';
+  document.getElementById('shelf-modal-sub').innerText = 'Update this collection\'s name or color.';
+  document.getElementById('shelf-modal-btn').innerText = 'Save Changes';
+  document.getElementById('new-shelf-name').value = s.name;
+  pendingShelfColor = s.color;
   renderShelfColorPicker();
   openModal('modal-shelf');
 }
@@ -1285,15 +1358,51 @@ function renderShelfColorPicker(){
     `<button class="chip ${c} ${pendingShelfColor===c?'selected':''}" style="width:34px;height:34px;padding:0;border:none;${pendingShelfColor===c?'box-shadow:0 0 0 3px var(--ink);':''}" onclick="pendingShelfColor='${c}'; renderShelfColorPicker();"></button>`
   ).join('');
 }
-async function createShelf(){
+async function saveShelf(){
   const name = document.getElementById('new-shelf-name').value.trim().replace(/['"<>]/g,'');
   if(!name){ showToast('Give your shelf a name'); return; }
-  const { data, error } = await sb.from('shelves').insert({ user_id: currentUser.id, name, color: pendingShelfColor }).select().single();
-  if(error){ showToast('Gagal membuat shelf'); console.error(error); return; }
-  SHELVES.push({ id:data.id, name:data.name, color:data.color });
-  closeModal('modal-shelf');
+
+  if(editingShelfId){
+    const old = SHELVES.find(x=>x.id===editingShelfId);
+    const oldName = old ? old.name : null;
+    const { error } = await sb.from('shelves').update({ name, color: pendingShelfColor }).eq('id', editingShelfId);
+    if(error){ showToast('Gagal menyimpan shelf'); console.error(error); return; }
+    if(old){ old.name = name; old.color = pendingShelfColor; }
+    if(oldName && oldName !== name){
+      entries.forEach(e=>{ if(e.shelf===oldName) e.shelf = name; });
+      await sb.from('entries').update({ shelf: name }).eq('shelf', oldName).eq('user_id', currentUser.id);
+    }
+    closeModal('modal-shelf');
+    renderShelfList();
+    showToast('Shelf updated');
+    if(document.getElementById('screen-shelf-detail').classList.contains('active')){
+      openShelfDetail(name);
+    }
+  } else {
+    const { data, error } = await sb.from('shelves').insert({ user_id: currentUser.id, name, color: pendingShelfColor }).select().single();
+    if(error){ showToast('Gagal membuat shelf'); console.error(error); return; }
+    SHELVES.push({ id:data.id, name:data.name, color:data.color });
+    closeModal('modal-shelf');
+    renderShelfList();
+    showToast(`"${name}" shelf created`);
+  }
+}
+let deleteShelfTargetId = null;
+function openDeleteShelf(id){ deleteShelfTargetId = id; openModal('modal-delete-shelf'); }
+async function confirmDeleteShelf(){
+  const s = SHELVES.find(x=>x.id===deleteShelfTargetId);
+  if(!s){ closeModal('modal-delete-shelf'); return; }
+  const { error } = await sb.from('shelves').delete().eq('id', deleteShelfTargetId);
+  if(error){ showToast('Gagal menghapus shelf'); console.error(error); return; }
+  entries.forEach(e=>{ if(e.shelf===s.name) e.shelf=''; });
+  await sb.from('entries').update({ shelf: '' }).eq('shelf', s.name).eq('user_id', currentUser.id);
+  SHELVES = SHELVES.filter(x=>x.id!==deleteShelfTargetId);
+  closeModal('modal-delete-shelf');
   renderShelfList();
-  showToast(`"${name}" shelf created`);
+  showToast('Shelf deleted');
+  if(document.getElementById('screen-shelf-detail').classList.contains('active')){
+    goto('shelf');
+  }
 }
 
 /* ================= MODALS / TOAST ================= */
@@ -1441,6 +1550,7 @@ function goto(name, opts={}){
     document.getElementById('cat-title').innerText = catMeta(currentCategory).label;
     renderCategoryPills(); renderEntryList();
   }
+  if(name==='shelf'){ renderShelfList(); }
   document.querySelectorAll('.screen').forEach(s=>{ s.classList.remove('active','top'); });
   const el = document.getElementById(SCREEN_MAP[name]);
   el.classList.add('active','top');
