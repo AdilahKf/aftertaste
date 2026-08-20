@@ -156,62 +156,62 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 .icon-btn.ghost{background:transparent;}
 
 /* ---------- home ---------- */
-.home-header{padding:58px 22px 6px;}
-.home-greeting{display:flex; align-items:center; justify-content:space-between;}
-.home-greeting h1{font-size:21px; font-weight:560;}
+.home-header{padding:64px 22px 4px;}
+.home-greeting{display:flex; align-items:flex-start; justify-content:space-between;}
+.home-greeting h1{
+  font-family:var(--sans); font-size:26px; font-weight:800; letter-spacing:-.01em; color:var(--ink);
+}
 .avatar{
-  width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,var(--secondary),var(--accent));
-  display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-weight:650; color:var(--ink);
-  font-size:15px;
+  width:36px; height:36px; border-radius:50%; background:var(--primary-deep); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-weight:700; color:#fff;
+  font-size:14px; margin-top:2px;
 }
-.home-date{margin-top:3px; font-size:12.5px; color:var(--ink-soft);}
+.home-date{margin-top:2px; font-size:14px; color:var(--ink-soft); font-weight:500;}
 
-.section{padding:22px 22px 0;}
+.section{padding:30px 22px 0;}
 .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px;}
-.section-head h3{font-size:16.5px;}
-.see-all{font-size:12px; font-weight:700; color:var(--primary-deep); text-decoration:none; display:flex; align-items:center; gap:2px; background:none; border:none;}
+.section-head h3{font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-soft);}
+.see-all{font-size:13px; font-weight:600; color:var(--primary-deep); text-decoration:none; display:flex; align-items:center; gap:2px; background:none; border:none;}
 
-.stat-row{display:flex; gap:10px; overflow-x:auto; padding:2px 22px; -ms-overflow-style:none; scrollbar-width:none;}
-.stat-row::-webkit-scrollbar{display:none;}
-.stat-card{
-  flex:0 0 auto; min-width:74px; background:var(--paper); border-radius:18px; padding:13px 10px;
-  text-align:center; box-shadow:var(--shadow-sm);
+/* single unified stat strip — one surface, divided by hairlines, not five repeated cards */
+.stat-strip{
+  margin:0 22px; background:var(--paper); border-radius:18px; padding:16px 6px;
+  display:flex; align-items:stretch; box-shadow:var(--shadow-sm);
 }
-.stat-card .si{width:26px; height:26px; border-radius:9px; margin:0 auto 8px; display:flex; align-items:center; justify-content:center;}
-.stat-card .sn{font-family:var(--serif); font-size:19px; font-weight:650; line-height:1;}
-.stat-card .sl{font-size:10px; color:var(--ink-soft); margin-top:3px; font-weight:600;}
+.stat-item{flex:1; text-align:center; padding:0 4px; position:relative;}
+.stat-item + .stat-item::before{
+  content:''; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:var(--hairline);
+}
+.stat-item .sn{font-family:var(--sans); font-size:20px; font-weight:800; line-height:1; color:var(--ink);}
+.stat-item .sl{font-size:10.5px; color:var(--ink-soft); margin-top:5px; font-weight:600;}
 
-.recent-scroll{display:flex; gap:14px; overflow-x:auto; padding:6px 22px 10px; -ms-overflow-style:none; scrollbar-width:none;}
+/* recent covers — flat, no skeuomorphic tape/rotation */
+.recent-scroll{display:flex; gap:16px; overflow-x:auto; padding:2px 22px 6px; -ms-overflow-style:none; scrollbar-width:none;}
 .recent-scroll::-webkit-scrollbar{display:none;}
-.polaroid{
-  flex:0 0 auto; width:128px; background:#fff; border-radius:16px; padding:8px 8px 12px;
-  box-shadow:var(--shadow-md); position:relative;
-}
-.polaroid:nth-child(odd){transform:rotate(-2.5deg);}
-.polaroid:nth-child(even){transform:rotate(2deg);}
-.polaroid .tape{
-  position:absolute; top:-8px; left:50%; transform:translateX(-50%) rotate(-3deg);
-  width:38px; height:16px; background:rgba(255,217,232,0.85); border-radius:3px; box-shadow:0 2px 4px rgba(0,0,0,0.06);
-}
+.recent-item{flex:0 0 auto; width:104px;}
 .cover{
-  width:100%; aspect-ratio:3/4; border-radius:11px; position:relative; overflow:hidden;
+  width:100%; aspect-ratio:3/4; border-radius:14px; position:relative; overflow:hidden;
   display:flex; align-items:center; justify-content:center;
 }
 .cover svg{opacity:.5; color:#fff; width:34%; height:34%;}
-.polaroid .p-title{margin-top:8px; font-family:var(--serif); font-size:12.5px; font-weight:560; line-height:1.25; color:var(--ink);}
-.p-meta{display:flex; align-items:center; justify-content:space-between; margin-top:4px;}
+.recent-item .p-title{margin-top:9px; font-family:var(--sans); font-size:13px; font-weight:600; line-height:1.25; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.p-meta{display:flex; align-items:center; justify-content:space-between; margin-top:3px;}
 .stars{display:flex; gap:1px;}
 .stars svg{width:9px; height:9px;}
-.p-date{font-size:9px; color:var(--ink-faint); font-weight:600;}
+.p-date{font-size:11px; color:var(--ink-faint); font-weight:500;}
 
-.cat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:6px 22px 4px;}
+/* shelves — one grouped list surface, not four repeated cards */
+.cat-grid{margin:0 22px; background:var(--paper); border-radius:18px; box-shadow:var(--shadow-sm); overflow:hidden;}
 .cat-card{
-  background:var(--paper); border-radius:20px; padding:16px; box-shadow:var(--shadow-sm); border:none; text-align:left;
-  display:flex; flex-direction:column; gap:20px;
+  background:none; padding:14px 16px; border:none; border-bottom:1px solid var(--hairline); text-align:left;
+  display:flex; align-items:center; gap:13px; width:100%;
 }
-.cat-card .ci{width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
-.cat-card .cn{font-family:var(--serif); font-size:15px; font-weight:560;}
-.cat-card .cc{font-size:11px; color:var(--ink-soft); margin-top:1px;}
+.cat-card:last-child{border-bottom:none;}
+.cat-card .ci{width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.cat-card .ci svg{width:17px; height:17px;}
+.cat-card .cn{font-family:var(--sans); font-size:15px; font-weight:600;}
+.cat-card .cc{font-size:12.5px; color:var(--ink-soft); margin-top:1px;}
+.cat-card .cchev{margin-left:auto; color:var(--ink-faint); flex-shrink:0;}
 
 /* ---------- category page ---------- */
 .pill-tabs{display:flex; gap:8px; padding:4px 22px 14px; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none;}
@@ -221,6 +221,8 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
   background:#E7EEF7; color:var(--ink-soft); transition:.2s;
 }
 .pill.active{background:var(--ink); color:#fff;}
+.pill-sm{padding:6px 13px; font-size:11.5px; background:transparent; border:1.4px solid var(--hairline); color:var(--ink-soft);}
+.pill-sm.active{background:var(--secondary); border-color:var(--secondary); color:var(--primary-deep);}
 .search-wrap{padding:0 22px 10px;}
 .search-bar{
   display:flex; align-items:center; gap:10px; background:#E7EEF7; border-radius:16px; padding:12px 15px;
@@ -492,21 +494,26 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="section">
         <div class="section-head"><h3>This Month</h3></div>
       </div>
-      <div class="stat-row" id="stat-row"></div>
+      <div class="stat-strip" id="stat-row"></div>
+
+      <div class="section" id="currently-head" style="display:none;">
+        <div class="section-head"><h3>Currently</h3></div>
+      </div>
+      <div class="recent-scroll" id="currently-scroll" style="display:none;"></div>
 
       <div class="section">
         <div class="section-head">
-          <h3>Recent Entries</h3>
+          <h3>Recent</h3>
           <button class="see-all" onclick="goto('category', {cat:'all'})">See all <span id="ic-seeall"></span></button>
         </div>
       </div>
       <div class="recent-scroll" id="recent-scroll"></div>
 
       <div class="section">
-        <div class="section-head"><h3>Your Shelves of Stories</h3></div>
+        <div class="section-head"><h3>Shelves</h3></div>
       </div>
       <div class="cat-grid" id="home-cat-grid"></div>
-      <div style="height:20px;"></div>
+      <div style="height:36px;"></div>
     </div>
     <div class="bottom-nav" id="nav-home"></div>
   </section>
@@ -519,8 +526,9 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <button class="icon-btn ghost"></button>
     </div>
     <div class="pill-tabs" id="cat-pills"></div>
+    <div class="pill-tabs" id="status-pills" style="padding-top:0; padding-bottom:12px;"></div>
     <div class="search-wrap">
-      <div class="search-bar"><span id="ic-search"></span><input placeholder="Search this diary..."></div>
+      <div class="search-bar"><span id="ic-search"></span><input id="entry-search-input" placeholder="Search this diary..." oninput="handleSearchInput(this.value)"></div>
     </div>
     <div class="scroll">
       <div class="entry-list" id="entry-list"></div>
@@ -585,19 +593,23 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         <span id="cover-gradient-link" style="font-size:11.5px; font-weight:700; color:var(--primary-deep); cursor:pointer;" onclick="useGradientCover()">or use a gradient color</span>
       </div>
       <div class="field-block">
+        <label>Status</label>
+        <div class="chip-row" id="status-chips"></div>
+      </div>
+      <div class="field-block">
         <label>Title</label>
         <input class="text-input" id="input-title" placeholder="What did you experience?">
       </div>
-      <div class="field-block">
+      <div class="field-block" id="rating-block">
         <label>Your Rating</label>
         <div class="star-picker" id="star-picker"></div>
       </div>
       <div class="field-block">
-        <label>Date Finished</label>
+        <label id="date-label">Date Finished</label>
         <input class="text-input" id="input-date" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10">
       </div>
       <div class="field-block">
-        <label>Thoughts</label>
+        <label id="thoughts-label">Thoughts</label>
         <textarea class="text-input" id="input-thoughts" rows="4" placeholder="How did this make you feel?"></textarea>
       </div>
       <div class="field-block">
@@ -879,7 +891,7 @@ let currentUser = null; // { id, email }
 
 function mapRowToEntry(r){
   return { id:r.id, cat:r.cat, title:r.title, rating:r.rating, date:r.entry_date,
-           cover:r.cover, shelf:r.shelf, thoughts:r.thoughts, notes:r.notes };
+           cover:r.cover, shelf:r.shelf, thoughts:r.thoughts, notes:r.notes, status:r.status || 'finished' };
 }
 
 async function loadAllData(){
@@ -902,7 +914,7 @@ async function loadAllData(){
     profileData.avatarUrl = profileRes.data.avatar_url;
   }
 
-  renderStats(); renderRecent(); renderHomeCats(); renderCategoryPills(); renderEntryList(); renderShelfList();
+  renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderCategoryPills(); renderStatusPills(); renderEntryList(); renderShelfList();
   document.getElementById('profile-total').innerText = entries.length;
   applyProfileToUI();
 }
@@ -982,6 +994,7 @@ let editingId = null;
 let pendingRating = 0;
 let pendingCover = 'g6';
 let pendingShelf = '';
+let pendingStatus = 'finished';
 let deleteTargetId = null;
 
 function catMeta(key){ return CATS.find(c=>c.key===key) || CATS[0]; }
@@ -999,26 +1012,60 @@ function coverIcon(cat){ return catMeta(cat).icon; }
 /* ================= RENDER: HOME ================= */
 function renderStats(){
   const row = document.getElementById('stat-row');
-  row.innerHTML = CATS.map(c=>{
-    const count = entries.filter(e=>e.cat===c.key).length;
-    return `<div class="stat-card">
-      <div class="si" style="background:${c.bg}; color:${c.color};">${c.icon}</div>
-      <div class="sn">${count}</div>
-      <div class="sl">${c.label}</div>
-    </div>`;
-  }).join('');
+  const total = entries.length;
+  const withRating = entries.filter(e=>e.rating>0);
+  const avg = withRating.length ? (withRating.reduce((s,e)=>s+e.rating,0)/withRating.length) : 0;
+  const shelvedCount = entries.filter(e=>e.shelf).length;
+  const stats = [
+    {n: total, l:'Logged'},
+    {n: avg ? avg.toFixed(1) : '—', l:'Avg Rating'},
+    {n: shelvedCount, l:'Shelved'},
+  ];
+  row.innerHTML = stats.map(s=>`
+    <div class="stat-item">
+      <div class="sn">${s.n}</div>
+      <div class="sl">${s.l}</div>
+    </div>`).join('');
+}
+function statusLabel(cat){ return (cat==='films'||cat==='anime') ? 'Watching' : 'Reading'; }
+function metaHTML(e, starSize){
+  if(e.status==='progress'){
+    return `<span class="badge" style="padding:3px 9px; font-size:9.5px;">${statusLabel(e.cat)}</span>`;
+  }
+  return `<div class="stars">${starsHTML(e.rating,starSize)}</div>`;
 }
 function renderRecent(){
   const wrap = document.getElementById('recent-scroll');
-  const recent = [...entries].sort((a,b)=>b.id-a.id).slice(0,3);
+  const recent = [...entries].sort((a,b)=>b.id-a.id).slice(0,6);
+  if(recent.length===0){
+    wrap.innerHTML = `<div style="padding:6px 0; font-size:13px; color:var(--ink-faint);">Nothing logged yet.</div>`;
+    return;
+  }
   wrap.innerHTML = recent.map(e=>`
-    <div class="polaroid" onclick="openDetail(${e.id})">
-      <div class="tape"></div>
+    <div class="recent-item" onclick="openDetail(${e.id})">
       ${coverBoxHTML(e)}
       <div class="p-title">${e.title}</div>
       <div class="p-meta">
-        <div class="stars">${starsHTML(e.rating,9)}</div>
+        ${metaHTML(e,9)}
         <div class="p-date">${e.date}</div>
+      </div>
+    </div>`).join('');
+}
+function renderCurrently(){
+  const head = document.getElementById('currently-head');
+  const wrap = document.getElementById('currently-scroll');
+  const inProgress = entries.filter(e=>e.status==='progress').sort((a,b)=>b.id-a.id);
+  if(inProgress.length===0){
+    head.style.display='none'; wrap.style.display='none';
+    return;
+  }
+  head.style.display='block'; wrap.style.display='flex';
+  wrap.innerHTML = inProgress.map(e=>`
+    <div class="recent-item" onclick="openDetail(${e.id})">
+      ${coverBoxHTML(e)}
+      <div class="p-title">${e.title}</div>
+      <div class="p-meta">
+        ${metaHTML(e,9)}
       </div>
     </div>`).join('');
 }
@@ -1031,31 +1078,57 @@ function renderHomeCats(){
         <div class="cn">${c.label}</div>
         <div class="cc">${count} ${count===1?'entry':'entries'}</div>
       </div>
+      <span class="cchev">${ICON.chevRight}</span>
     </button>`;
   }).join('');
 }
 
 /* ================= RENDER: CATEGORY ================= */
+let currentStatusFilter = 'all';
+let currentSearchQuery = '';
 function renderCategoryPills(){
   document.getElementById('cat-pills').innerHTML = CATS.map(c=>
     `<button class="pill ${c.key===currentCategory?'active':''}" onclick="switchCategory('${c.key}')">${c.label}</button>`
   ).join('');
 }
+function renderStatusPills(){
+  const opts = [{key:'all', label:'All'},{key:'progress', label:'In Progress'},{key:'finished', label:'Finished'}];
+  document.getElementById('status-pills').innerHTML = opts.map(o=>
+    `<button class="pill pill-sm ${o.key===currentStatusFilter?'active':''}" onclick="setStatusFilter('${o.key}')">${o.label}</button>`
+  ).join('');
+}
+function setStatusFilter(key){ currentStatusFilter = key; renderStatusPills(); renderEntryList(); }
+function handleSearchInput(val){ currentSearchQuery = val.trim().toLowerCase(); renderEntryList(); }
 function switchCategory(key){
   currentCategory = key;
+  currentSearchQuery = '';
+  const searchInput = document.getElementById('entry-search-input');
+  if(searchInput) searchInput.value = '';
   document.getElementById('cat-title').innerText = catMeta(key).label;
   renderCategoryPills();
+  renderStatusPills();
   renderEntryList();
 }
 function renderEntryList(){
-  const list = entries.filter(e=>e.cat===currentCategory).sort((a,b)=>b.id-a.id);
+  let list = entries.filter(e=>e.cat===currentCategory);
+  if(currentStatusFilter!=='all') list = list.filter(e=>(e.status||'finished')===currentStatusFilter);
+  if(currentSearchQuery) list = list.filter(e=>e.title.toLowerCase().includes(currentSearchQuery));
+  list = list.sort((a,b)=>b.id-a.id);
   const el = document.getElementById('entry-list');
   if(list.length===0){
-    el.innerHTML = `<div class="empty-state">
-      <div class="ei">${catMeta(currentCategory).icon}</div>
-      <h3>Nothing here yet</h3>
-      <p>Finished something wonderful? Tap the + to write your first entry.</p>
-    </div>`;
+    if(currentSearchQuery || currentStatusFilter!=='all'){
+      el.innerHTML = `<div class="empty-state">
+        <div class="ei">${ICON.search}</div>
+        <h3>No matches</h3>
+        <p>Try a different search term or filter.</p>
+      </div>`;
+    } else {
+      el.innerHTML = `<div class="empty-state">
+        <div class="ei">${catMeta(currentCategory).icon}</div>
+        <h3>Nothing here yet</h3>
+        <p>Finished something wonderful? Tap the + to write your first entry.</p>
+      </div>`;
+    }
     return;
   }
   el.innerHTML = list.map(e=>`
@@ -1064,7 +1137,7 @@ function renderEntryList(){
       <div class="entry-info">
         <div class="ti">${e.title}</div>
         <div class="meta-row">
-          <div class="stars">${starsHTML(e.rating,11)}</div>
+          ${metaHTML(e,11)}
           <div class="dt">${e.date}</div>
         </div>
       </div>
@@ -1092,8 +1165,10 @@ function openDetail(id){
   }
   document.getElementById('detail-cat-label').innerText = catMeta(e.cat).label.toUpperCase();
   document.getElementById('detail-title').innerText = e.title;
-  document.getElementById('detail-stars').innerHTML = starsHTML(e.rating,14);
-  document.getElementById('detail-date').innerText = e.date;
+  document.getElementById('detail-stars').innerHTML = e.status==='progress'
+    ? `<span class="badge">${statusLabel(e.cat)}</span>`
+    : starsHTML(e.rating,14);
+  document.getElementById('detail-date').innerText = e.status==='progress' ? `Started ${e.date}` : e.date;
   document.getElementById('detail-thoughts').innerText = e.thoughts || 'No thoughts written yet.';
   const notesWrap = document.getElementById('detail-notes-wrap');
   if(e.notes && e.notes.trim()){
@@ -1131,12 +1206,41 @@ function renderShelfChips(){
     wrap.appendChild(btn);
   });
 }
+function renderStatusChips(){
+  const wrap = document.getElementById('status-chips');
+  wrap.innerHTML = '';
+  [{key:'finished', label:'Finished'},{key:'progress', label:'In Progress'}].forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (pendingStatus===opt.key ? ' selected' : '');
+    btn.textContent = opt.label;
+    btn.addEventListener('click', ()=>{ pendingStatus = opt.key; renderStatusChips(); applyStatusUI(); });
+    wrap.appendChild(btn);
+  });
+}
+function applyStatusUI(){
+  const ratingBlock = document.getElementById('rating-block');
+  const dateLabel = document.getElementById('date-label');
+  const thoughtsLabel = document.getElementById('thoughts-label');
+  const dateInput = document.getElementById('input-date');
+  if(pendingStatus==='progress'){
+    ratingBlock.style.display='none';
+    dateLabel.textContent = 'Date Started';
+    thoughtsLabel.textContent = 'Thoughts so far';
+    dateInput.placeholder = 'DD/MM/YYYY (started)';
+  } else {
+    ratingBlock.style.display='block';
+    dateLabel.textContent = 'Date Finished';
+    thoughtsLabel.textContent = 'Thoughts';
+    dateInput.placeholder = 'DD/MM/YYYY';
+  }
+}
 
 function openNewEntry(){
   editingId = null;
   pendingRating = 0;
   pendingCover = ['g1','g2','g3','g4','g5','g6'][Math.floor(Math.random()*6)];
   pendingShelf = '';
+  pendingStatus = 'finished';
   document.getElementById('editor-title').innerText = 'New Entry';
   document.getElementById('input-title').value = '';
   document.getElementById('input-date').value = todayDDMMYYYY();
@@ -1145,6 +1249,8 @@ function openNewEntry(){
   resetUploadBox();
   renderStarPicker();
   renderShelfChips();
+  renderStatusChips();
+  applyStatusUI();
   goto('editor');
 }
 function openEditFromDetail(){
@@ -1154,6 +1260,7 @@ function openEditFromDetail(){
   pendingRating = e.rating;
   pendingCover = e.cover;
   pendingShelf = e.shelf || '';
+  pendingStatus = e.status || 'finished';
   document.getElementById('editor-title').innerText = 'Edit Entry';
   document.getElementById('input-title').value = e.title;
   document.getElementById('input-date').value = e.date;
@@ -1162,6 +1269,8 @@ function openEditFromDetail(){
   setFilledUploadBox(e.cover, e.cat);
   renderStarPicker();
   renderShelfChips();
+  renderStatusChips();
+  applyStatusUI();
   goto('editor');
 }
 function todayDDMMYYYY(){
@@ -1233,22 +1342,23 @@ async function saveEntry(){
   const title = document.getElementById('input-title').value.trim() || 'Untitled Entry';
   const thoughts = document.getElementById('input-thoughts').value.trim();
   const notes = document.getElementById('input-notes').value.trim();
-  const rating = pendingRating || 1;
+  const rating = pendingStatus==='progress' ? 0 : (pendingRating || 1);
   const dateVal = document.getElementById('input-date').value.trim() || todayDDMMYYYY();
+  const status = pendingStatus;
 
   if(editingId){
     const { error } = await sb.from('entries').update({
-      title, thoughts, notes, rating, shelf: pendingShelf, cover: pendingCover, entry_date: dateVal
+      title, thoughts, notes, rating, shelf: pendingShelf, cover: pendingCover, entry_date: dateVal, status
     }).eq('id', editingId);
     if(error){ showToast('Gagal menyimpan perubahan'); console.error(error); return; }
     const e = entries.find(x=>x.id===editingId);
-    e.title=title; e.thoughts=thoughts; e.notes=notes; e.rating=rating; e.shelf=pendingShelf; e.cover=pendingCover; e.date=dateVal;
+    e.title=title; e.thoughts=thoughts; e.notes=notes; e.rating=rating; e.shelf=pendingShelf; e.cover=pendingCover; e.date=dateVal; e.status=status;
     showToast('Entry updated');
     openDetail(editingId);
   } else {
     const { data, error } = await sb.from('entries').insert({
       user_id: currentUser.id, cat: currentCategory, title, rating,
-      entry_date: dateVal, cover: pendingCover, shelf: pendingShelf, thoughts, notes
+      entry_date: dateVal, cover: pendingCover, shelf: pendingShelf, thoughts, notes, status
     }).select().single();
     if(error){ showToast('Gagal menyimpan entry'); console.error(error); return; }
     const e = mapRowToEntry(data);
@@ -1256,7 +1366,7 @@ async function saveEntry(){
     showToast('Entry saved to your diary');
     openDetail(e.id);
   }
-  renderStats(); renderRecent(); renderHomeCats(); renderShelfList();
+  renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderShelfList();
 }
 
 /* ================= DELETE ================= */
@@ -1267,7 +1377,7 @@ async function confirmDelete(){
   entries = entries.filter(e=>e.id!==deleteTargetId);
   closeModal('modal-delete');
   showToast('Entry deleted');
-  renderStats(); renderRecent(); renderHomeCats(); renderEntryList(); renderShelfList();
+  renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderEntryList(); renderShelfList();
   goto('category', {cat: currentEntryCat});
 }
 
@@ -1314,7 +1424,7 @@ function openShelfDetail(name){
         ${coverBoxHTML(e)}
         <div class="entry-info">
           <div class="ti">${e.title}</div>
-          <div class="meta-row"><div class="stars">${starsHTML(e.rating,11)}</div><div class="dt">${e.date}</div></div>
+          <div class="meta-row">${metaHTML(e,11)}<div class="dt">${e.date}</div></div>
         </div>
         <div class="chev">${ICON.chevRight}</div>
       </button>`).join('');
@@ -1548,7 +1658,7 @@ function goto(name, opts={}){
   if(name==='category' && opts.cat && opts.cat!=='all'){ currentCategory = opts.cat; }
   if(name==='category'){
     document.getElementById('cat-title').innerText = catMeta(currentCategory).label;
-    renderCategoryPills(); renderEntryList();
+    renderCategoryPills(); renderStatusPills(); renderEntryList();
   }
   if(name==='shelf'){ renderShelfList(); }
   document.querySelectorAll('.screen').forEach(s=>{ s.classList.remove('active','top'); });
@@ -1557,7 +1667,7 @@ function goto(name, opts={}){
 }
 
 /* ================= INIT ================= */
-renderStats(); renderRecent(); renderHomeCats(); renderCategoryPills(); renderEntryList(); renderShelfList();
+renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderCategoryPills(); renderStatusPills(); renderEntryList(); renderShelfList();
 
 (async function init(){
   const { data: { session } } = await sb.auth.getSession();
