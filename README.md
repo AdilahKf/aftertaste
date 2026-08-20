@@ -1,8 +1,8 @@
-# Media Diary
+# Aftertaste
 
-Media Diary is a minimalist digital journal that helps users capture their thoughts after finishing books, films, anime, manga, or manhwa.
+Aftertaste is a minimalist digital journal that helps users capture their thoughts after finishing books, films, anime, manga, or manhwa.
 
-Instead of simply tracking what you've consumed, Media Diary focuses on preserving memories, reflections, and personal experiences in a calm, journal-inspired interface.
+Instead of simply tracking what you've consumed, Aftertaste focuses on preserving memories, reflections, and personal experiences in a calm, journal-inspired interface.
 
 ---
 
@@ -42,7 +42,7 @@ Instead of simply tracking what you've consumed, Media Diary focuses on preservi
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/media-diary.git
+git clone https://github.com/yourusername/aftertaste.git
 ```
 
 ### 2. Open the project
@@ -87,6 +87,6 @@ media-diary/
 
 ---
 
-## 👩‍💻 Author
+## Author
 
 Developed by **Adilah** as a personal web application project.
