@@ -6,7 +6,6 @@
 <title>Aftertaste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#FAF8F2;
@@ -105,41 +104,14 @@ h1,h2,h3{margin:0; font-family:var(--serif); font-weight:560; color:var(--ink);}
 @keyframes pulse{0%,100%{opacity:.35; transform:scale(.85)} 50%{opacity:1; transform:scale(1)}}
 .splash-skip{position:absolute; bottom:30px; font-size:12px; color:rgba(45,45,45,0.55); font-weight:600; letter-spacing:.02em;}
 
-/* ---------- auth ---------- */
-#screen-auth{background:var(--bg);}
-.auth-hero{
-  padding:54px 28px 18px; text-align:center;
-  background: linear-gradient(180deg,#E3ECF7 0%, var(--bg) 100%);
-}
-.auth-illustration{margin:0 auto 18px; width:104px; height:104px;}
-.auth-hero h1{font-size:23px;}
-.auth-hero p{margin:6px 0 0; color:var(--ink-soft); font-size:13px; line-height:1.5;}
-.auth-tabs{
-  display:flex; margin:22px 28px 0; background:#E7EEF7; border-radius:16px; padding:4px;
-}
-.auth-tab{flex:1; text-align:center; padding:10px 0; font-size:13.5px; font-weight:700; color:var(--ink-soft); border:none; background:transparent; border-radius:12px; transition:.2s;}
-.auth-tab.active{background:#fff; color:var(--ink); box-shadow:var(--shadow-sm);}
-.auth-form{padding:22px 28px 0; flex:1;}
-.field{margin-bottom:14px;}
-.field label{display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; letter-spacing:.02em;}
-.field-input{
-  display:flex; align-items:center; gap:10px; background:#F5F3FB; border:1px solid transparent;
-  border-radius:16px; padding:13px 16px; transition:.2s;
-}
-.field-input:focus-within{border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px rgba(184,167,255,0.15);}
-.field-input svg{color:var(--ink-faint); flex-shrink:0;}
-.field-input input{border:none; outline:none; background:transparent; font-size:14px; color:var(--ink); width:100%;}
-.field-input input::placeholder{color:var(--ink-faint);}
-.pw-toggle{background:none; border:none; padding:2px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);}
-.pw-toggle:active{color:var(--primary-deep);}
+/* ---------- forms ---------- */
+.field-block label{display:block; font-size:11.5px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; letter-spacing:.02em;}
 .btn-primary{
   width:100%; border:none; padding:15px 0; border-radius:18px; font-size:14.5px; font-weight:700;
   color:#fff; background:linear-gradient(135deg,var(--primary) 0%, #C9A9F0 100%);
   box-shadow:0 10px 22px rgba(155,133,245,0.35); transition:.15s;
 }
 .btn-primary:active{transform:scale(.98);}
-.auth-footer{padding:16px 28px 30px; text-align:center; font-size:12.5px; color:var(--ink-soft);}
-.auth-footer a{color:var(--primary-deep); font-weight:700; text-decoration:none;}
 
 /* ---------- top bars ---------- */
 .topbar{
@@ -440,42 +412,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
     <div class="splash-title">after<em>taste</em></div>
     <div class="splash-tag">a quiet place for your stories</div>
     <div class="splash-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="splash-skip" onclick="goto('auth')">tap to continue</div>
-  </section>
-
-  <!-- AUTH -->
-  <section class="screen" id="screen-auth">
-    <div class="scroll" style="padding-bottom:0;">
-      <div class="auth-hero">
-        <div class="auth-illustration" id="ico-auth"></div>
-        <h1>Welcome back</h1>
-        <p>Your thoughts, kept safe and just&nbsp;for&nbsp;you.</p>
-      </div>
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-login" onclick="setAuthTab('login')">Log In</button>
-        <button class="auth-tab" id="tab-register" onclick="setAuthTab('register')">Register</button>
-      </div>
-      <div class="auth-form">
-        <div class="field" id="field-name" style="display:none;">
-          <label>Username</label>
-          <div class="field-input"><span id="ic-name"></span><input id="auth-username" placeholder="username"></div>
-        </div>
-        <div class="field">
-          <label>Email</label>
-          <div class="field-input"><span id="ic-mail"></span><input id="auth-email" placeholder="you@example.com"></div>
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <div class="field-input"><span id="ic-lock"></span><input id="auth-password" type="password" placeholder="••••••••"><button type="button" class="pw-toggle" onclick="togglePw('auth-password', this)"><span id="ic-pw-auth"></span></button></div>
-        </div>
-        <div id="auth-error" style="display:none; color:#C9506E; font-size:12px; font-weight:600; margin:-8px 0 14px;"></div>
-        <div style="text-align:right; margin-bottom:22px;">
-          <span style="font-size:11.5px; color:var(--primary-deep); font-weight:700;" id="forgot-link">Forgot password?</span>
-        </div>
-        <button class="btn-primary" onclick="handleAuthSubmit()" id="auth-submit">Log In</button>
-      </div>
-      <div class="auth-footer" id="auth-footer">Don't have an account? <a onclick="setAuthTab('register')">Register</a></div>
-    </div>
+    <div class="splash-skip" onclick="goto('home')">tap to continue</div>
   </section>
 
   <!-- HOME -->
@@ -484,10 +421,10 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="home-header">
         <div class="home-greeting">
           <div>
-            <h1 id="home-greeting-name">Good morning, Adilah 👋</h1>
+            <h1 id="home-greeting-name">Good morning, Reader 👋</h1>
             <div class="home-date" id="home-date">Thursday, 30 July</div>
           </div>
-          <button class="avatar" id="home-avatar-btn" onclick="goto('profile')">A</button>
+          <button class="avatar" id="home-avatar-btn" onclick="goto('profile')">R</button>
         </div>
       </div>
 
@@ -662,12 +599,12 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
   <section class="screen" id="screen-profile">
     <div class="scroll">
       <div class="profile-hero">
-        <div class="profile-avatar">A</div>
-        <h2>Adilah</h2>
-        <div class="bio">"still thinking about that ending."</div>
+        <div class="profile-avatar">R</div>
+        <h2>Reader</h2>
+        <div class="bio">"A quiet place for your stories."</div>
       </div>
       <div class="profile-stat">
-        <div class="num" id="profile-total">42</div>
+        <div class="num" id="profile-total">0</div>
         <div class="lab">memories kept, and counting</div>
       </div>
       <div class="profile-menu">
@@ -677,8 +614,15 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         <button class="menu-row" onclick="goto('about')">
           <div class="mi"><span id="ic-m-info"></span></div><div class="mt">About</div><span id="ic-m-chev5"></span>
         </button>
+        <button class="menu-row" onclick="exportBackup()">
+          <div class="mi"><span id="ic-backup-export"></span></div><div class="mt">Download Backup</div><span id="ic-m-chev6"></span>
+        </button>
+        <button class="menu-row" onclick="document.getElementById('backup-file-input').click()">
+          <div class="mi"><span id="ic-backup-import"></span></div><div class="mt">Restore Backup</div><span id="ic-m-chev7"></span>
+        </button>
       </div>
-      <button class="logout-btn" onclick="openLogoutConfirm()"><span id="ic-logoutbtn"></span> Log Out</button>
+      <input type="file" id="backup-file-input" accept="application/json,.json" style="display:none;">
+      <p style="padding:0 22px; color:var(--ink-faint); font-size:11px; line-height:1.5;">Your journal is stored in this browser only. Download a backup to keep a copy or move it to another device.</p>
       <div style="height:30px;"></div>
     </div>
     <div class="bottom-nav" id="nav-profile"></div>
@@ -693,7 +637,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
     </div>
     <div class="form-scroll">
       <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:24px;">
-        <div class="profile-avatar" id="ep-avatar" onclick="triggerAvatarUpload()" style="cursor:pointer; margin-bottom:10px;">A</div>
+        <div class="profile-avatar" id="ep-avatar" onclick="triggerAvatarUpload()" style="cursor:pointer; margin-bottom:10px;">R</div>
         <span style="font-size:12px; font-weight:700; color:var(--primary-deep); cursor:pointer;" id="ep-photo-btn" onclick="triggerAvatarUpload()">Change Photo</span>
         <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
         <span style="font-size:11px; font-weight:600; color:var(--ink-soft); cursor:pointer; margin-top:4px;" onclick="cycleAvatarColor()">or use a gradient color</span>
@@ -701,17 +645,6 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="field-block">
         <label>Username</label>
         <input class="text-input" id="ep-username" placeholder="username">
-      </div>
-      <div class="field-block">
-        <label>Email</label>
-        <input class="text-input" id="ep-email" placeholder="you@example.com" type="email">
-      </div>
-      <div class="field-block">
-        <label>Password</label>
-        <div class="field-input" style="background:#FBFAF6; border:1px solid var(--hairline); border-radius:16px; padding:2px 6px 2px 15px;">
-          <input class="text-input" id="ep-password" placeholder="••••••••" type="password" style="border:none; background:transparent; padding:11px 0;">
-          <button type="button" class="pw-toggle" onclick="togglePw('ep-password', this)"><span id="ic-pw-ep"></span></button>
-        </div>
       </div>
       <div class="field-block">
         <label>Bio</label>
@@ -739,7 +672,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
         <div class="eyebrow" style="margin-bottom:8px;">HOW IT WORKS</div>
         <p class="notes-text" style="margin-bottom:16px;">Open a category, tap the + button, and write down what you just finished. Add a rating, your thoughts, and optionally a note or a shelf to keep it organized.</p>
         <div class="eyebrow" style="margin-bottom:8px;">YOUR PRIVACY</div>
-        <p class="notes-text" style="margin-bottom:16px;">Everything you write here is personal. This diary isn't shared, isn't public, and was never meant to be — it's just for you.</p>
+        <p class="notes-text" style="margin-bottom:16px;">Your journal is saved in this browser on this device. It is not uploaded or synced. Other people using their own browser get a separate journal. Download a backup before clearing browser data or switching devices.</p>
         <div class="eyebrow" style="margin-bottom:8px;">VERSION</div>
         <p class="notes-text">Aftertaste 1.0</p>
       </div>
@@ -756,19 +689,6 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
       <div class="dialog-actions">
         <button class="btn-ghost" onclick="closeModal('modal-delete')">Cancel</button>
         <button class="btn-danger" onclick="confirmDelete()">Delete</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LOGOUT CONFIRM MODAL -->
-  <div class="modal-overlay center" id="modal-logout">
-    <div class="dialog-card">
-      <div class="dialog-icon" style="background:var(--accent); color:var(--primary-deep);"><span id="ic-logoutmodal"></span></div>
-      <h3>Log out of Aftertaste?</h3>
-      <p>Your entries stay safely saved for next time.</p>
-      <div class="dialog-actions">
-        <button class="btn-ghost" onclick="closeModal('modal-logout')">Cancel</button>
-        <button class="btn-danger" style="background:var(--ink);" onclick="doLogout()">Log Out</button>
       </div>
     </div>
   </div>
@@ -803,6 +723,7 @@ textarea.text-input{resize:none; line-height:1.55; font-family:var(--sans);}
     </div>
   </div>
 
+  <div id="ico-auth" hidden></div>
   <div class="toast" id="toast"></div>
 </div>
 
@@ -845,6 +766,12 @@ document.getElementById('ico-splash').innerHTML = svg('<path d="M2 3h6a4 4 0 0 1
 document.getElementById('ico-splash').querySelector('svg').style.color = '#4470A8';
 document.getElementById('ico-auth').innerHTML = `<svg width="104" height="104" viewBox="0 0 104 104" fill="none"><circle cx="52" cy="52" r="50" fill="#E7EEF7"/><rect x="30" y="34" width="44" height="38" rx="8" fill="#fff" stroke="#CBD9ED" stroke-width="2"/><path d="M52 40v26M52 40c-4-4-14-4-16 0v26c2-4 12-4 16 0M52 40c4-4 14-4 16 0v26c-2-4-12-4-16 0" stroke="#4470A8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="26" r="4" fill="#EFEAE0"/><circle cx="24" cy="70" r="3" fill="#8CA9D6"/></svg>`;
 
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, char=>({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
 /* ================= STATIC ICON SLOTS ================= */
 const STATIC_ICONS = {
   'ic-name':ICON.user, 'ic-mail':ICON.mail, 'ic-lock':ICON.lock, 'ic-seeall':ICON.arrowRightSm,
@@ -854,6 +781,8 @@ const STATIC_ICONS = {
   'ic-shelfdetailback':ICON.chevLeft, 'ic-shelfdetailedit':ICON.edit, 'ic-shelfdetailtrash':ICON.trash,
   'ic-m-user':ICON.user, 'ic-m-info':ICON.info,
   'ic-m-chev1':ICON.chevRight, 'ic-m-chev5':ICON.chevRight,
+  'ic-backup-export':ICON.download, 'ic-backup-import':ICON.download,
+  'ic-m-chev6':ICON.chevRight, 'ic-m-chev7':ICON.chevRight,
   'ic-logoutbtn':ICON.logout, 'ic-alert':ICON.alert, 'ic-alert-shelf':ICON.alert, 'ic-logoutmodal':ICON.logout,
   'ic-editprofileclose':ICON.x, 'ic-aboutback':ICON.chevLeft,
   'ic-pw-auth':ICON.eyeOff, 'ic-pw-ep':ICON.eyeOff,
@@ -875,45 +804,76 @@ const CATS = [
   {key:'manhwa', label:'Manhwa', icon:ICON.heart, color:'#8B5FBF', bg:'#F1EAFA'},
   {key:'anime', label:'Anime', icon:ICON.tv, color:'#4EA982', bg:'#E7F6EE'},
 ];
-let SHELVES = []; // loaded from Supabase per user
+let SHELVES = [];
 
-let entries = []; // loaded from Supabase per user
+let entries = [];
 let currentCategory = 'books';
+function createLocalId(){ return Date.now()*1000 + Math.floor(Math.random()*1000); }
 
-/* ================= SUPABASE ================= */
-// TODO: ganti dua nilai ini dengan punya kamu sendiri.
-// Ada di: Supabase Dashboard > Project Settings > API
-const SUPABASE_URL = 'https://ptgofumsbtfpueazqrjx.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB0Z29mdW1zYnRmcHVlYXpxcmp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNzU3NjQsImV4cCI6MjEwMDk1MTc2NH0.ZVojjP1cs4HuUNxRmdyK6ez_PyRlLJH7TWh9_ohrsC0';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+/* ================= LOCAL STORAGE ================= */
+const LOCAL_DB_NAME = 'aftertaste';
+let localDbPromise;
+let pendingSave = Promise.resolve();
 
-let currentUser = null; // { id, email }
-
-function mapRowToEntry(r){
-  return { id:r.id, cat:r.cat, title:r.title, rating:r.rating, date:r.entry_date,
-           cover:r.cover, shelf:r.shelf, thoughts:r.thoughts, notes:r.notes, status:r.status || 'finished' };
+function openLocalDatabase(){
+  if(!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB is not available in this browser.'));
+  if(!localDbPromise){
+    localDbPromise = new Promise((resolve,reject)=>{
+      const request = indexedDB.open(LOCAL_DB_NAME, 1);
+      request.onupgradeneeded = ()=>request.result.createObjectStore('state');
+      request.onsuccess = ()=>{
+        request.result.onversionchange = ()=>request.result.close();
+        resolve(request.result);
+      };
+      request.onerror = ()=>reject(request.error || new Error('Could not open local storage.'));
+    });
+  }
+  return localDbPromise;
 }
 
-async function loadAllData(){
-  const [entriesRes, shelvesRes, profileRes] = await Promise.all([
-    sb.from('entries').select('*').order('created_at', {ascending:false}),
-    sb.from('shelves').select('*').order('created_at', {ascending:true}),
-    sb.from('profiles').select('*').eq('id', currentUser.id).single(),
-  ]);
-  if(entriesRes.error){ showToast('Gagal memuat entries'); console.error(entriesRes.error); }
-  else entries = entriesRes.data.map(mapRowToEntry);
+async function readLocalData(){
+  const db = await openLocalDatabase();
+  return new Promise((resolve,reject)=>{
+    const request = db.transaction('state','readonly').objectStore('state').get('app');
+    request.onsuccess = ()=>resolve(request.result || null);
+    request.onerror = ()=>reject(request.error || new Error('Could not read local data.'));
+  });
+}
 
-  if(shelvesRes.error){ showToast('Gagal memuat shelves'); console.error(shelvesRes.error); }
-  else SHELVES = shelvesRes.data.map(s=>({ id:s.id, name:s.name, color:s.color }));
+function saveLocalData(){
+  pendingSave = pendingSave.catch(()=>{}).then(async()=>{
+    const db = await openLocalDatabase();
+    const snapshot = { entries, shelves:SHELVES, profile:profileData };
+    return new Promise((resolve,reject)=>{
+      const transaction = db.transaction('state','readwrite');
+      transaction.objectStore('state').put(snapshot,'app');
+      transaction.oncomplete = resolve;
+      transaction.onerror = ()=>reject(transaction.error || new Error('Could not save local data.'));
+      transaction.onabort = ()=>reject(transaction.error || new Error('Local save was cancelled.'));
+    });
+  });
+  return pendingSave;
+}
 
-  if(!profileRes.error && profileRes.data){
-    profileData.username = profileRes.data.username;
-    profileData.bio = profileRes.data.bio;
-    profileData.email = currentUser.email;
-    profileData.avatarIdx = profileRes.data.avatar_idx;
-    profileData.avatarUrl = profileRes.data.avatar_url;
+async function persistLocalChanges(message){
+  try{
+    await saveLocalData();
+    return true;
+  } catch(error){
+    console.error(error);
+    showToast(message);
+    return false;
   }
+}
 
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB0Z29mdW1zYnRmcHVlYXpxcmp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNzU3NjQsImV4cCI6MjEwMDk1MTc2NH0.ZVojjP1cs4HuUNxRmdyK6ez_PyRlLJH7TWh9_ohrsC0';
+async function loadAllData(){
+  const state = await readLocalData();
+  entries = Array.isArray(state?.entries) ? state.entries : [];
+  SHELVES = Array.isArray(state?.shelves) ? state.shelves : [];
+  if(state?.profile && typeof state.profile === 'object'){
+    profileData = {...profileData, ...state.profile};
+  }
   renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderCategoryPills(); renderStatusPills(); renderEntryList(); renderShelfList();
   document.getElementById('profile-total').innerText = entries.length;
   applyProfileToUI();
@@ -947,47 +907,6 @@ function applyProfileToUI(){
   document.querySelector('#screen-profile .bio').innerText = `"${profileData.bio}"`;
 }
 
-async function handleAuthSubmit(){
-  const isRegister = document.getElementById('tab-register').classList.contains('active');
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
-  const username = document.getElementById('auth-username').value.trim();
-  const errEl = document.getElementById('auth-error');
-  errEl.style.display = 'none';
-
-  if(!email || !password){ errEl.textContent = 'Email dan password wajib diisi'; errEl.style.display='block'; return; }
-
-  const submitBtn = document.getElementById('auth-submit');
-  submitBtn.disabled = true;
-
-  try{
-    if(isRegister){
-      if(!username){ errEl.textContent = 'Username wajib diisi'; errEl.style.display='block'; return; }
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
-      if(error) throw error;
-      if(!data.session){
-        errEl.style.color = 'var(--ink-soft)';
-        errEl.textContent = 'Cek emailmu untuk konfirmasi akun, lalu login.';
-        errEl.style.display = 'block';
-        setAuthTab('login');
-        return;
-      }
-      currentUser = data.user;
-    } else {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if(error) throw error;
-      currentUser = data.user;
-    }
-    await loadAllData();
-    goto('home');
-  } catch(err){
-    errEl.style.color = '#C9506E';
-    errEl.textContent = err.message || 'Terjadi kesalahan, coba lagi.';
-    errEl.style.display = 'block';
-  } finally {
-    submitBtn.disabled = false;
-  }
-}
 let currentEntryId = null;
 let currentEntryCat = 'books';
 let editingId = null;
@@ -1044,10 +963,10 @@ function renderRecent(){
   wrap.innerHTML = recent.map(e=>`
     <div class="recent-item" onclick="openDetail(${e.id})">
       ${coverBoxHTML(e)}
-      <div class="p-title">${e.title}</div>
+      <div class="p-title">${escapeHTML(e.title)}</div>
       <div class="p-meta">
         ${metaHTML(e,9)}
-        <div class="p-date">${e.date}</div>
+        <div class="p-date">${escapeHTML(e.date)}</div>
       </div>
     </div>`).join('');
 }
@@ -1063,7 +982,7 @@ function renderCurrently(){
   wrap.innerHTML = inProgress.map(e=>`
     <div class="recent-item" onclick="openDetail(${e.id})">
       ${coverBoxHTML(e)}
-      <div class="p-title">${e.title}</div>
+      <div class="p-title">${escapeHTML(e.title)}</div>
       <div class="p-meta">
         ${metaHTML(e,9)}
       </div>
@@ -1135,10 +1054,10 @@ function renderEntryList(){
     <button class="entry-row" onclick="openDetail(${e.id})">
       ${coverBoxHTML(e)}
       <div class="entry-info">
-        <div class="ti">${e.title}</div>
+        <div class="ti">${escapeHTML(e.title)}</div>
         <div class="meta-row">
           ${metaHTML(e,11)}
-          <div class="dt">${e.date}</div>
+          <div class="dt">${escapeHTML(e.date)}</div>
         </div>
       </div>
       <div class="chev">${ICON.chevRight}</div>
@@ -1176,7 +1095,7 @@ function openDetail(id){
     document.getElementById('detail-notes').innerText = e.notes;
   } else { notesWrap.style.display='none'; }
   const shelfWrap = document.getElementById('detail-shelf-wrap');
-  shelfWrap.innerHTML = e.shelf ? `<span class="badge">${ICON.bookmark.replace('width="20" height="20"','width="12" height="12"')} ${e.shelf}</span>` : '';
+  shelfWrap.innerHTML = e.shelf ? `<span class="badge">${ICON.bookmark.replace('width="20" height="20"','width="12" height="12"')} ${escapeHTML(e.shelf)}</span>` : '';
   goto('detail');
 }
 
@@ -1315,26 +1234,41 @@ function useGradientCover(){
   pendingCover = ['g1','g2','g3','g4','g5','g6'][Math.floor(Math.random()*6)];
   setFilledUploadBox(pendingCover, currentCategoryForCover());
 }
-function isImgCover(cover){ return typeof cover === 'string' && /^https?:\/\//.test(cover); }
+function isSafeImageData(value){
+  return typeof value === 'string' && /^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/i.test(value);
+}
+function isImgCover(cover){ return typeof cover === 'string' && (/^https:\/\//i.test(cover) || isSafeImageData(cover)); }
 function coverBoxHTML(e, extraClass=''){
   if(isImgCover(e.cover)){
     return `<div class="cover ${extraClass}" style="background-image:url('${e.cover}'); background-size:cover; background-position:center;"></div>`;
   }
   return `<div class="cover ${e.cover} ${extraClass}">${coverIcon(e.cat)}</div>`;
 }
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>resolve(reader.result);
+    reader.onerror = ()=>reject(reader.error || new Error('Could not read the selected image.'));
+    reader.readAsDataURL(file);
+  });
+}
 document.getElementById('cover-file-input').addEventListener('change', async (ev)=>{
   const file = ev.target.files[0];
   ev.target.value = '';
   if(!file) return;
   if(file.size > 5*1024*1024){ showToast('Foto maksimal 5MB'); return; }
-  showToast('Uploading photo...');
-  const path = `${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`;
-  const { error } = await sb.storage.from('covers').upload(path, file);
-  if(error){ showToast('Gagal upload foto'); console.error(error); return; }
-  const { data } = sb.storage.from('covers').getPublicUrl(path);
-  pendingCover = data.publicUrl;
-  setFilledUploadBox(pendingCover, currentCategoryForCover());
-  showToast('Photo added');
+  if(!['image/jpeg','image/png','image/gif','image/webp'].includes(file.type)){
+    showToast('Use a PNG, JPEG, GIF, or WebP image');
+    return;
+  }
+  try{
+    pendingCover = await fileToDataUrl(file);
+    setFilledUploadBox(pendingCover, currentCategoryForCover());
+    showToast('Cover added');
+  } catch(error){
+    console.error(error);
+    showToast('Could not read this image');
+  }
 });
 function closeEditor(){ goto(editingId ? 'detail' : (entries.some(e=>e.cat===currentCategory) ? 'category' : 'home')); }
 
@@ -1347,22 +1281,23 @@ async function saveEntry(){
   const status = pendingStatus;
 
   if(editingId){
-    const { error } = await sb.from('entries').update({
-      title, thoughts, notes, rating, shelf: pendingShelf, cover: pendingCover, entry_date: dateVal, status
-    }).eq('id', editingId);
-    if(error){ showToast('Gagal menyimpan perubahan'); console.error(error); return; }
     const e = entries.find(x=>x.id===editingId);
+    if(!e) return;
+    const previous = {...e};
     e.title=title; e.thoughts=thoughts; e.notes=notes; e.rating=rating; e.shelf=pendingShelf; e.cover=pendingCover; e.date=dateVal; e.status=status;
+    if(!(await persistLocalChanges('Could not save this entry. Check browser storage and try again.'))){
+      Object.assign(e, previous);
+      return;
+    }
     showToast('Entry updated');
     openDetail(editingId);
   } else {
-    const { data, error } = await sb.from('entries').insert({
-      user_id: currentUser.id, cat: currentCategory, title, rating,
-      entry_date: dateVal, cover: pendingCover, shelf: pendingShelf, thoughts, notes, status
-    }).select().single();
-    if(error){ showToast('Gagal menyimpan entry'); console.error(error); return; }
-    const e = mapRowToEntry(data);
+    const e = { id:createLocalId(), cat:currentCategory, title, rating, date:dateVal, cover:pendingCover, shelf:pendingShelf, thoughts, notes, status };
     entries.unshift(e);
+    if(!(await persistLocalChanges('Could not save this entry. Check browser storage and try again.'))){
+      entries.shift();
+      return;
+    }
     showToast('Entry saved to your diary');
     openDetail(e.id);
   }
@@ -1372,9 +1307,12 @@ async function saveEntry(){
 /* ================= DELETE ================= */
 function openDeleteConfirm(){ deleteTargetId = currentEntryId; openModal('modal-delete'); }
 async function confirmDelete(){
-  const { error } = await sb.from('entries').delete().eq('id', deleteTargetId);
-  if(error){ showToast('Gagal menghapus entry'); console.error(error); return; }
+  const previousEntries = entries;
   entries = entries.filter(e=>e.id!==deleteTargetId);
+  if(!(await persistLocalChanges('Could not delete this entry. Check browser storage and try again.'))){
+    entries = previousEntries;
+    return;
+  }
   closeModal('modal-delete');
   showToast('Entry deleted');
   renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderEntryList(); renderShelfList();
@@ -1390,10 +1328,10 @@ function renderShelfList(){
   el.innerHTML = SHELVES.map(s=>{
     const count = entries.filter(e=>e.shelf===s.name).length;
     return `<div class="shelf-card">
-      <button style="all:unset; display:flex; align-items:center; gap:14px; flex:1; min-width:0; cursor:pointer;" onclick="openShelfDetail('${s.name.replace(/'/g,"\\'")}')">
+      <button style="all:unset; display:flex; align-items:center; gap:14px; flex:1; min-width:0; cursor:pointer;" onclick="openShelfDetailById(${s.id})">
         <div class="shelf-swatch ${s.color}">${ICON.bookmark}</div>
         <div class="shelf-info">
-          <div class="sn">${s.name}</div>
+          <div class="sn">${escapeHTML(s.name)}</div>
           <div class="sc">${count} ${count===1?'entry':'entries'}</div>
         </div>
       </button>
@@ -1407,6 +1345,10 @@ function renderShelfList(){
       <div class="plus-circ">${ICON.plus}</div> Create New Shelf
     </button>`;
 }
+function openShelfDetailById(id){
+  const shelf = SHELVES.find(s=>s.id===id);
+  if(shelf) openShelfDetail(shelf.name);
+}
 function openShelfDetail(name){
   currentShelfDetailName = name;
   document.getElementById('shelf-detail-title').innerText = name;
@@ -1416,15 +1358,15 @@ function openShelfDetail(name){
     el.innerHTML = `<div class="empty-state">
       <div class="ei">${ICON.bookmark}</div>
       <h3>This shelf is empty</h3>
-      <p>Assign an entry to "${name}" and it will appear here.</p>
+      <p>Assign an entry to "${escapeHTML(name)}" and it will appear here.</p>
     </div>`;
   } else {
     el.innerHTML = list.map(e=>`
       <button class="entry-row" onclick="openDetail(${e.id})">
         ${coverBoxHTML(e)}
         <div class="entry-info">
-          <div class="ti">${e.title}</div>
-          <div class="meta-row">${metaHTML(e,11)}<div class="dt">${e.date}</div></div>
+          <div class="ti">${escapeHTML(e.title)}</div>
+          <div class="meta-row">${metaHTML(e,11)}<div class="dt">${escapeHTML(e.date)}</div></div>
         </div>
         <div class="chev">${ICON.chevRight}</div>
       </button>`).join('');
@@ -1474,13 +1416,18 @@ async function saveShelf(){
 
   if(editingShelfId){
     const old = SHELVES.find(x=>x.id===editingShelfId);
-    const oldName = old ? old.name : null;
-    const { error } = await sb.from('shelves').update({ name, color: pendingShelfColor }).eq('id', editingShelfId);
-    if(error){ showToast('Gagal menyimpan shelf'); console.error(error); return; }
+    if(!old) return;
+    const oldName = old.name;
+    const previousShelf = {...old};
+    const previousEntries = entries.map(e=>({...e}));
     if(old){ old.name = name; old.color = pendingShelfColor; }
     if(oldName && oldName !== name){
       entries.forEach(e=>{ if(e.shelf===oldName) e.shelf = name; });
-      await sb.from('entries').update({ shelf: name }).eq('shelf', oldName).eq('user_id', currentUser.id);
+    }
+    if(!(await persistLocalChanges('Could not save this shelf. Check browser storage and try again.'))){
+      Object.assign(old, previousShelf);
+      entries = previousEntries;
+      return;
     }
     closeModal('modal-shelf');
     renderShelfList();
@@ -1489,9 +1436,12 @@ async function saveShelf(){
       openShelfDetail(name);
     }
   } else {
-    const { data, error } = await sb.from('shelves').insert({ user_id: currentUser.id, name, color: pendingShelfColor }).select().single();
-    if(error){ showToast('Gagal membuat shelf'); console.error(error); return; }
-    SHELVES.push({ id:data.id, name:data.name, color:data.color });
+    const shelf = { id:createLocalId(), name, color:pendingShelfColor };
+    SHELVES.push(shelf);
+    if(!(await persistLocalChanges('Could not create this shelf. Check browser storage and try again.'))){
+      SHELVES.pop();
+      return;
+    }
     closeModal('modal-shelf');
     renderShelfList();
     showToast(`"${name}" shelf created`);
@@ -1502,11 +1452,15 @@ function openDeleteShelf(id){ deleteShelfTargetId = id; openModal('modal-delete-
 async function confirmDeleteShelf(){
   const s = SHELVES.find(x=>x.id===deleteShelfTargetId);
   if(!s){ closeModal('modal-delete-shelf'); return; }
-  const { error } = await sb.from('shelves').delete().eq('id', deleteShelfTargetId);
-  if(error){ showToast('Gagal menghapus shelf'); console.error(error); return; }
+  const previousEntries = entries.map(e=>({...e}));
+  const previousShelves = SHELVES;
   entries.forEach(e=>{ if(e.shelf===s.name) e.shelf=''; });
-  await sb.from('entries').update({ shelf: '' }).eq('shelf', s.name).eq('user_id', currentUser.id);
   SHELVES = SHELVES.filter(x=>x.id!==deleteShelfTargetId);
+  if(!(await persistLocalChanges('Could not delete this shelf. Check browser storage and try again.'))){
+    entries = previousEntries;
+    SHELVES = previousShelves;
+    return;
+  }
   closeModal('modal-delete-shelf');
   renderShelfList();
   showToast('Shelf deleted');
@@ -1518,17 +1472,9 @@ async function confirmDeleteShelf(){
 /* ================= MODALS / TOAST ================= */
 function openModal(id){ document.getElementById(id).classList.add('active'); }
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
-function openLogoutConfirm(){ openModal('modal-logout'); }
-async function doLogout(){
-  await sb.auth.signOut();
-  currentUser = null;
-  entries = []; SHELVES = [];
-  closeModal('modal-logout');
-  goto('auth');
-}
 
 /* ================= PROFILE ================= */
-let profileData = { username:'', email:'', password:'', bio:'', avatarIdx:0, avatarUrl:null };
+let profileData = { username:'Reader', bio:'A quiet place for your stories.', avatarIdx:0, avatarUrl:null };
 let pendingAvatarUrl = null;
 const AVATAR_GRADIENTS = [
   'linear-gradient(135deg,var(--secondary),var(--primary))',
@@ -1551,23 +1497,25 @@ document.getElementById('avatar-file-input').addEventListener('change', async (e
   ev.target.value = '';
   if(!file) return;
   if(file.size > 5*1024*1024){ showToast('Foto maksimal 5MB'); return; }
-  showToast('Uploading photo...');
-  const path = `${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,'_')}`;
-  const { error } = await sb.storage.from('avatars').upload(path, file);
-  if(error){ showToast('Gagal upload foto'); console.error(error); return; }
-  const { data } = sb.storage.from('avatars').getPublicUrl(path);
-  pendingAvatarUrl = data.publicUrl;
-  const el = document.getElementById('ep-avatar');
-  el.style.backgroundImage = `url('${pendingAvatarUrl}')`;
-  el.style.backgroundSize = 'cover';
-  el.style.backgroundPosition = 'center';
-  el.innerText = '';
-  showToast('Photo added');
+  if(!['image/jpeg','image/png','image/gif','image/webp'].includes(file.type)){
+    showToast('Use a PNG, JPEG, GIF, or WebP image');
+    return;
+  }
+  try{
+    pendingAvatarUrl = await fileToDataUrl(file);
+    const el = document.getElementById('ep-avatar');
+    el.style.backgroundImage = `url('${pendingAvatarUrl}')`;
+    el.style.backgroundSize = 'cover';
+    el.style.backgroundPosition = 'center';
+    el.innerText = '';
+    showToast('Photo added');
+  } catch(error){
+    console.error(error);
+    showToast('Could not read this image');
+  }
 });
 function openEditProfile(){
   document.getElementById('ep-username').value = profileData.username;
-  document.getElementById('ep-email').value = profileData.email;
-  document.getElementById('ep-password').value = profileData.password;
   document.getElementById('ep-bio').value = profileData.bio;
   pendingAvatarUrl = profileData.avatarUrl;
   const el = document.getElementById('ep-avatar');
@@ -1586,33 +1534,89 @@ function openEditProfile(){
 }
 async function saveProfile(){
   const newUsername = document.getElementById('ep-username').value.trim() || profileData.username;
-  const newEmail = document.getElementById('ep-email').value.trim();
-  const newPassword = document.getElementById('ep-password').value;
   const newBio = document.getElementById('ep-bio').value.trim();
   const newAvatarIdx = Number(document.getElementById('ep-avatar').dataset.gi || 0);
 
-  const { error: profileErr } = await sb.from('profiles').update({
-    username: newUsername, bio: newBio, avatar_idx: newAvatarIdx, avatar_url: pendingAvatarUrl
-  }).eq('id', currentUser.id);
-  if(profileErr){ showToast('Gagal menyimpan profil'); console.error(profileErr); return; }
-
-  const authUpdates = {};
-  if(newEmail && newEmail !== profileData.email) authUpdates.email = newEmail;
-  if(newPassword) authUpdates.password = newPassword;
-  if(Object.keys(authUpdates).length){
-    const { error: authErr } = await sb.auth.updateUser(authUpdates);
-    if(authErr){ showToast('Profil tersimpan, tapi email/password gagal diubah: ' + authErr.message); }
-  }
-
+  const previous = {...profileData};
   profileData.username = newUsername;
-  profileData.email = newEmail || profileData.email;
   profileData.bio = newBio;
   profileData.avatarIdx = newAvatarIdx;
   profileData.avatarUrl = pendingAvatarUrl;
+  if(!(await persistLocalChanges('Could not save your profile. Check browser storage and try again.'))){
+    profileData = previous;
+    return;
+  }
   applyProfileToUI();
   showToast('Profile updated');
   goto('profile');
 }
+
+function exportBackup(){
+  const backup = { format:'aftertaste-backup', version:1, exportedAt:new Date().toISOString(), entries, shelves:SHELVES, profile:profileData };
+  const blob = new Blob([JSON.stringify(backup,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `aftertaste-backup-${new Date().toISOString().slice(0,10)}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  showToast('Backup downloaded');
+}
+
+function isValidBackup(data){
+  return data?.format === 'aftertaste-backup'
+    && data.version === 1
+    && Array.isArray(data.entries)
+    && data.entries.every(e=>e
+      && Number.isFinite(e.id)
+      && CATS.some(c=>c.key===e.cat)
+      && typeof e.title==='string'
+      && typeof e.date==='string'
+      && Number.isFinite(e.rating)
+      && (e.status==='finished' || e.status==='progress')
+      && typeof e.shelf==='string'
+      && (typeof e.cover==='string' && (/^g[1-6]$/.test(e.cover) || isSafeImageData(e.cover)))
+      && typeof e.thoughts==='string'
+      && typeof e.notes==='string')
+    && Array.isArray(data.shelves)
+    && data.shelves.every(s=>s
+      && Number.isFinite(s.id)
+      && typeof s.name==='string'
+      && /^g[1-6]$/.test(s.color))
+    && data.profile
+    && typeof data.profile.username==='string'
+    && typeof data.profile.bio==='string'
+    && Number.isInteger(data.profile.avatarIdx)
+    && data.profile.avatarIdx>=0
+    && data.profile.avatarIdx<AVATAR_GRADIENTS.length
+    && (data.profile.avatarUrl===null || isSafeImageData(data.profile.avatarUrl));
+}
+
+document.getElementById('backup-file-input').addEventListener('change', async (ev)=>{
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  try{
+    const backup = JSON.parse(await file.text());
+    if(!isValidBackup(backup)){ showToast('This is not a valid Aftertaste backup'); return; }
+    if(!window.confirm('Restoring this backup will replace the journal saved in this browser. Continue?')) return;
+    const previous = {entries, shelves:SHELVES, profile:profileData};
+    entries = backup.entries;
+    SHELVES = backup.shelves;
+    profileData = {...profileData, ...backup.profile};
+    if(!(await persistLocalChanges('Could not restore the backup. Check browser storage and try again.'))){
+      entries = previous.entries;
+      SHELVES = previous.shelves;
+      profileData = previous.profile;
+      return;
+    }
+    await loadAllData();
+    showToast('Backup restored');
+  } catch(error){
+    console.error(error);
+    showToast('Could not read this backup file');
+  }
+});
 let toastTimer;
 function showToast(msg){
   const t = document.getElementById('toast');
@@ -1620,17 +1624,6 @@ function showToast(msg){
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
-}
-
-/* ================= AUTH TABS ================= */
-function setAuthTab(tab){
-  document.getElementById('tab-login').classList.toggle('active', tab==='login');
-  document.getElementById('tab-register').classList.toggle('active', tab==='register');
-  document.getElementById('field-name').style.display = tab==='register' ? 'block' : 'none';
-  document.getElementById('auth-submit').innerText = tab==='login' ? 'Log In' : 'Create Account';
-  document.getElementById('auth-footer').innerHTML = tab==='login'
-    ? `Don't have an account? <a onclick="setAuthTab('register')">Register</a>`
-    : `Already keeping a diary? <a onclick="setAuthTab('login')">Log In</a>`;
 }
 
 /* ================= BOTTOM NAV ================= */
@@ -1650,7 +1643,7 @@ function buildNav(activeKey, targetId){
 
 /* ================= NAVIGATION ================= */
 const SCREEN_MAP = {
-  splash:'screen-splash', auth:'screen-auth', home:'screen-home', category:'screen-category',
+  splash:'screen-splash', home:'screen-home', category:'screen-category',
   detail:'screen-detail', editor:'screen-editor', shelf:'screen-shelf', 'shelf-detail':'screen-shelf-detail',
   profile:'screen-profile', 'edit-profile':'screen-edit-profile', about:'screen-about'
 };
@@ -1670,17 +1663,16 @@ function goto(name, opts={}){
 renderStats(); renderRecent(); renderCurrently(); renderHomeCats(); renderCategoryPills(); renderStatusPills(); renderEntryList(); renderShelfList();
 
 (async function init(){
-  const { data: { session } } = await sb.auth.getSession();
-  setTimeout(async ()=>{
-    if(!document.getElementById('screen-splash').classList.contains('active')) return;
-    if(session){
-      currentUser = session.user;
-      await loadAllData();
-      goto('home');
-    } else {
-      goto('auth');
-    }
-  }, 2600);
+  try{
+    await loadAllData();
+    setTimeout(()=>{
+      if(document.getElementById('screen-splash').classList.contains('active')) goto('home');
+    }, 1400);
+  } catch(error){
+    console.error(error);
+    showToast('Could not open this browser’s local journal');
+    setTimeout(()=>goto('home'), 1400);
+  }
 })();
 </script>
 </body>
