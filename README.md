@@ -1,91 +1,49 @@
 # Aftertaste
 
-Aftertaste is a minimalist digital journal that helps users capture their thoughts after finishing books, films, anime, manga, or manhwa.
-
-Instead of simply tracking what you've consumed, Aftertaste focuses on preserving memories, reflections, and personal experiences in a calm, journal-inspired interface.
-
----
+Aftertaste is a minimalist digital journal for books, films, anime, manga, and manhwa. Capture ratings, thoughts, completion dates, covers, and personal collections in a quiet, journal-inspired interface.
 
 ## Features
 
-- User authentication with Supabase Auth
-- Record books, films, manga, manhwa, and anime
-- Rate each entry
-- Write personal thoughts and notes
-- Save completion date
+- No account or login required
+- Record and rate books, films, manga, manhwa, and anime
+- Write thoughts and additional notes
+- Track finished and in-progress entries
 - Organize entries into custom shelves
-- Edit user profile
-- Responsive mobile-inspired interface
-- Cloud database powered by Supabase
+- Edit a local profile and add cover/avatar images
+- Search entries and view reading/watch statistics
+- Export and restore a JSON backup
+- Responsive, mobile-inspired interface
 
----
+## Preview
+
+><img width="498" height="877" alt="Aftertaste mobile interface preview" src="https://github.com/user-attachments/assets/185e4964-bfee-458f-a72e-a500f0347758" />
 
 ## Built With
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- Supabase
-- PostgreSQL
+- IndexedDB
 
----
+## Run
 
-## Preview
+Open `index.html` using VS Code Live Server, or deploy the project to a static host such as GitHub Pages. No database or credentials need to be configured.
 
-><img width="498" height="877" alt="image" src="https://github.com/user-attachments/assets/185e4964-bfee-458f-a72e-a500f0347758" />
+## Data and backups
 
+Entries, shelves, profile details, and uploaded images are saved in IndexedDB in the current browser. No journal data is uploaded or synced. People using their own browser profiles get separate journals, but people sharing the same browser profile will see the same local journal.
 
----
+Download a backup from **Profile → Download Backup** before clearing browser data or switching devices. Use **Restore Backup** to import it; restoring replaces the journal currently saved in that browser.
 
-## Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/yourusername/aftertaste.git
-```
-
-### 2. Open the project
-
-Open the project using **VS Code + Live Server**.
-
-### 3. Configure Supabase
-
-Replace the following values with your own Supabase credentials:
-
-```javascript
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-```
-
-### 4. Run
-
-Launch the project using Live Server or deploy it with GitHub Pages.
-
----
+The previous Supabase-backed version's data is not automatically imported. Keep the old Supabase project/deployment until any existing cloud entries have been separately exported or copied.
 
 ## Project Structure
 
 ```
-media-diary/
-│
+aftertaste/
 ├── index.html
-├── README.md
-└── assets/
+└── README.md
 ```
-
----
-
-## Future Improvements
-
-- Image upload using Supabase Storage
-- Search and filtering
-- Favorite entries
-- Reading statistics
-- Dark mode
-- Export diary as PDF
-
----
 
 ## Author
 
