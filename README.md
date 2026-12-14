@@ -10,6 +10,7 @@ Aftertaste is a minimalist digital journal for books, films, anime, manga, and m
 - Track finished and in-progress entries
 - Organize entries into custom shelves
 - Edit a local profile and add cover/avatar images
+- Revisit finished stories after a little time and keep dated reflections
 - Search entries and view reading/watch statistics
 - Export and restore a JSON backup
 - Responsive, mobile-inspired interface
@@ -34,6 +35,8 @@ Open `index.html` using VS Code Live Server, or deploy the project to a static h
 Entries, shelves, profile details, and uploaded images are saved in IndexedDB in the current browser. No journal data is uploaded or synced. People using their own browser profiles get separate journals, but people sharing the same browser profile will see the same local journal.
 
 Download a backup from **Profile → Download Backup** before clearing browser data or switching devices. Use **Restore Backup** to import it; restoring replaces the journal currently saved in that browser.
+
+Finished entries return to **A little later** on the home screen seven days after their completion date. After a reflection, they can resurface again thirty days later. This is an in-app prompt, not a notification; it appears when the journal is opened.
 
 The previous Supabase-backed version's data is not automatically imported. Keep the old Supabase project/deployment until any existing cloud entries have been separately exported or copied.
 
